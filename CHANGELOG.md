@@ -1,3 +1,9 @@
+## 1.4.14
+
+### Patch Changes
+
+- [`df5dedb`](https://github.com/kalstein00/kalstein-skills/commit/df5dedb612a4e5dbab39d5af7777ea9debd4cbff) Thanks [@kalstein00](https://github.com/kalstein00)! - Run implement-tickets without requiring a native Goal. Repeat the ordered list in the original checkout and branch to resume pending close-out and final checks. Older checkpoints can recover missing status and completion criteria in place.
+
 ## 1.4.13
 
 ### Patch Changes
