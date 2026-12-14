@@ -52,7 +52,7 @@ Update affected canonical design, user, and test documentation in the same task.
 
 Review the complete task candidate, including untracked files, against intent and project standards. `implement` owns its review and scoped commit; `implement-spec` owns one integration review; `git-commit` only consumes finished evidence. Resolve findings with affected checks, not another full workflow. Push, PR publication, and tracker closure follow the user's established delivery authority. Installing a skill does not authorize them.
 
-Standalone `implement` owns the completion comment and confirmed readback for a GitHub ticket under [its delivery instructions](SKILL.md), while leaving issue state and labels unchanged. An explicit `implement-tickets` invocation authorizes the invoking session to comment on and close each supplied implementation ticket after ticket-specific acceptance, before starting the next ticket. The batch's CLOSEOUT.md owns readback, actual parent progress, deferred batch gates, and recovery. The parent PRD/spec remains open.
+Standalone `implement` owns the completion comment and confirmed readback for a GitHub ticket under [its delivery instructions](SKILL.md), while leaving issue state and labels unchanged. An explicit `implement-tickets` invocation authorizes the invoking session to comment on and close each supplied implementation ticket after ticket-specific acceptance, before starting the next ticket. `close-spec` owns the batch ticket's completion comment, closure and readback. The batch workflow owns parent progress, checkpoint recovery, later acceptance failures and deferred checks. The parent PRD/spec remains open.
 
 ## UI delivery evidence
 

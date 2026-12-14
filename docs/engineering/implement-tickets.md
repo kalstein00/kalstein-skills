@@ -31,15 +31,22 @@ Yes. Repeat the original list and include the old note's path if it was saved el
 
 **Can I choose different reviewer settings?**
 
-At the start of every new batch, the skill asks which [model](https://www.aihero.dev/ai-coding-dictionary/model) and [reasoning effort](https://www.aihero.dev/ai-coding-dictionary/effort) to use for the independent Standards and Spec reviewers. The default is the current session's settings when the runtime exposes them. You can choose, for example, GPT-6.2 Astra at high effort while implementing in GPT-6.2 Sol at low effort. The batch saves both confirmed values and uses them for every review and re-review, including after a continuation.
+Yes. You can specify a reviewer [model](https://www.aihero.dev/ai-coding-dictionary/model), [reasoning effort](https://www.aihero.dev/ai-coding-dictionary/effort), or both. The skill takes the first available value for each setting in this order.
+
+1. Your explicit choice for this run
+2. The saved batch setting
+3. The project default
+4. The host default reported by the runtime
+
+For example, asking for high effort on resume keeps the saved model. Both reviewers use the resulting settings for future reviews. Before editing, the skill checks host support and asks only when a value is missing or unsupported.
 
 **What must pass before a ticket closes?**
 
-Each ticket needs its own acceptance checks, review, documentation as applicable, and a verified scoped commit. UI tickets need their required live journeys and inspected screenshots. Broad regression checks can run on the final combined candidate. If later evidence invalidates an earlier ticket's acceptance, the [close-out contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement-tickets/CLOSEOUT.md) governs reopening, repair, and re-verification.
+Each ticket needs its own acceptance checks, review, documentation as applicable, and a verified scoped commit. UI tickets need their required live journeys and inspected screenshots. Broad regression checks can run on the final combined candidate. If later evidence invalidates an earlier ticket's acceptance, the [close-out contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement-tickets/CLOSEOUT.md) requires reopening the affected ticket closed by this batch and confirming its open state before repair or waiting for input. The session keeps unfinished edits out of the repair commit, verifies the repair and closes the ticket again before resuming work against the repaired baseline.
 
 **What changes in the tracker?**
 
-The session records completion and closes each supplied implementation ticket, then confirms the actual tracker state and available parent progress. The parent PRD/spec stays open. Push, PR publication, and merge require separate authority.
+The session uses [close-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/close-spec.md) to reuse or post one completion comment and close each supplied implementation ticket, then confirms the actual tracker state and available parent progress. The parent PRD/spec stays open. Push, PR publication, and merge require separate authority.
 
 ## It's working if
 

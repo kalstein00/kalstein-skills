@@ -1,6 +1,6 @@
 interface:
   display_name: "Implement Tickets"
   short_description: "Implement and close verified tickets in sequence"
-  default_prompt: "Use $implement-tickets to implement and close these tickets in order. Resume a matching unfinished checkpoint or confirm review settings for a new batch."
+  default_prompt: "Use $implement-tickets to implement and close these tickets in order. Resume a matching unfinished checkpoint or resolve review settings from overrides and defaults for a new batch."
 policy:
   allow_implicit_invocation: false

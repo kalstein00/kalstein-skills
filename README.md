@@ -56,7 +56,7 @@ The canonical rules live in [ui-tdd](skills/engineering/ui-tdd/SKILL.md), its [e
 
 ## Sequential ticket completion
 
-Explicitly invoking `implement-tickets` with an ordered ticket list authorizes closure of those implementation tickets. The current session implements each ticket, runs independent reviews using the confirmed reviewer settings, and checkpoints the verified commit and confirmed tracker closure before advancing. Repeat the same list in the original checkout and branch to resume an unfinished batch. The parent PRD/spec remains open. Acceptance checks run before the corresponding closure, and broad batch gates run on the final candidate. See [the close-out contract](skills/engineering/implement-tickets/CLOSEOUT.md).
+Explicitly invoking `implement-tickets` with an ordered ticket list authorizes closure of those implementation tickets. The current session implements each ticket, runs independent reviews using the checkpointed reviewer settings, and checkpoints the verified commit and confirmed tracker closure before advancing. Repeat the same list in the original checkout and branch to resume an unfinished batch. The parent PRD/spec remains open. Acceptance checks run before the corresponding closure, and broad batch gates run on the final candidate. See [the close-out contract](skills/engineering/implement-tickets/CLOSEOUT.md).
 
 ## Project setup and prerequisites
 

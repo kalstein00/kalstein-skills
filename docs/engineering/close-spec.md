@@ -14,7 +14,7 @@ The target project and the inputs/authority required by the owning task. Preserv
 
 **Does implementation automatically close every related issue?**
 
-Standalone `implement` leaves the issue open. An explicitly invoked `implement-tickets` batch authorizes the current session to close each supplied implementation ticket after verifying its acceptance. The parent PRD/spec stays open. An explicitly invoked `implement-spec` has its own ticket-and-parent close-out scope. Missing required acceptance leaves the affected work incomplete.
+Standalone `implement` leaves the issue open. An explicitly invoked `implement-tickets` batch authorizes the current session to close each supplied implementation ticket after verifying its acceptance. The batch supplies the ticket, evidence and deferred checks. The session reuses a matching completion comment and confirms the resolution and labels before advancing. The parent PRD/spec stays open. An explicitly invoked `implement-spec` has its own ticket-and-parent close-out scope. Missing required acceptance leaves the affected work incomplete.
 
 ## It's working if
 

@@ -1,25 +1,26 @@
 # Per-ticket close-out
 
-This contract applies only inside an explicitly requested `implement-tickets` batch. The invoking session verifies implementation evidence and performs tracker writes. Use the configured tracker and the `close-spec` capability. Load that capability through the Skill tool, or read and apply its bundled instructions when the host has no Skill tool. Do not spawn a separate close-out agent.
+## Close the current ticket
 
-## Scope and readiness
+Call the Skill tool with "close-spec" for the current supplied ticket. If unavailable, apply the [bundled instructions](../close-spec/SKILL.md) in this session. Pass the authorized target, evidence, comment requirements and deferred checks below. Use that single workflow for acceptance verification, the completion comment, closure, label cleanup and readback. Reuse the current scope and evidence. Require the reviewed scoped commit, applicable documentation and ticket acceptance on that candidate. If acceptance depends on publication, installation or merge, obtain the required evidence under existing authority or leave the ticket blocked.
 
-- Resolve the exact supplied implementation tickets and their actual parent relationships. Parent PRDs/specs and unrelated issues are outside automatic closure scope, including when all children become closed. Report an input that is a parent/spec rather than silently closing it or expanding its children.
-- Before a ticket closes, require its current acceptance criteria, focused checks, review, documentation, scoped commit, and required UI live/E2E/image evidence. Reuse applicable evidence; acceptance requires evidence of the observed outcome on the applicable candidate.
-- The deferred batch suite covers broad regression and common quality checks. Run any deferred check needed for that ticket's acceptance before closing it. If acceptance requires publication, installation, or merge, satisfy that requirement using established delivery authority or leave the ticket blocked; closure authority does not authorize a push/merge.
-- Reconcile already closed tickets against valid scope/evidence on resume. A correctly completed ticket needs neither reimplementation, another comment, nor another close call. A closed state without usable acceptance proof is a reported gap, not permission to count implementation as verified.
+Include the acceptance mapping, commit and branch, publication status, results, documentation, applicable UI evidence and artifact access limits in the comment. Name deferred batch checks separately. A confirmed prior closure with valid evidence needs no further write. Report missing proof for previously closed tickets and keep advancement blocked until verified.
 
-## Complete one ticket before advancing
+## Before advancing
 
-1. Re-read current scope/state and relevant completion history. Confirm the reviewed commit and evidence cover the exact candidate. Keep incomplete tickets open and report the missing criterion or failed gate.
-2. Post one concise completion comment through the configured tracker. Include the implemented outcome, acceptance mapping, commit SHA(s)/branch and local-versus-published state, verification results, UI journey/inspected artifact references when applicable, documentation, and separately named pending batch gates. Do not attach private/local-only files as if remote readers could access them; state artifact access/retention limits. Reuse an existing matching comment during recovery.
-3. Close this implementation ticket with the tracker's successful/completed resolution and clean up only its configured stale execution/ready labels. A comment or checked box is not an issue-state transition. Preserve historical issue bodies and existing parent/child links.
-4. Read back the ticket state, successful resolution, completion comment, and applicable labels. If a write times out or returns an uncertain result, reconcile the actual state/comment history before retrying. Do not duplicate a comment or close request blindly. Missing confirmation leaves the queue blocked before the next ticket.
-5. Read the actual parent's child states/progress when the tracker exposes them. Native GitHub sub-issue progress comes from the linked child states; do not rewrite the PRD body, invent relationships, or substitute a chat counter. Count the complete actual child set, not just the supplied batch. If parent progress is unavailable, retain the confirmed child closure and explicitly report the progress as unverified; do not fabricate `1/4`. A missing/conflicting relationship is reported without adding links unless that edit is already authorized.
-6. Save ticket/comment URLs, verified closed state, commit/evidence references, deferred batch gates, and observed parent progress or its precise limitation in the existing checkpoint. Only then start the next ticket.
+Read actual parent progress from the complete linked child set when available. Preserve issue bodies and relationships. Report missing or conflicting links and unavailable progress without inventing counts or undoing a confirmed child closure.
 
-## Later failures and recovery
+Save the ticket and comment URLs, confirmed resolution and labels, evidence and commit references, deferred checks, parent progress or its limitation, and next action in the checkpoint. Missing confirmation of the ticket or comment blocks advancement.
 
-When a later ticket or final batch gate fails, first determine which acceptance it invalidates. A missing broad gate or unrelated failure keeps the batch incomplete without falsely reopening valid tickets. If evidence shows a ticket closed by this batch no longer meets its acceptance on the current candidate, the invoking session updates that ticket with the failed evidence, reopens it, verifies the open state, and repairs the affected behavior. Preserve the parent's actual progress change. Re-close only after restored acceptance and the same close-out checks. Do not reopen unrelated or pre-existing closed tickets without established authority.
+## Later failures
 
-Keep successful closures when a queue stops on another blocked ticket. Report closed, blocked, and pending work separately. Passing all batch gates does not authorize closing the parent PRD/spec; that is a separately requested operation.
+Identify which acceptance a later failure invalidates. Keep valid closures and leave the batch incomplete while required checks are unresolved.
+
+For each invalidated ticket closed by this batch, save the interrupted stage, candidate, outstanding edits, failed evidence and pending actions. Before repair or waiting for input:
+
+1. Reuse a matching failure comment for this incident or post the failed evidence. Save its URL.
+2. Reopen the ticket if still closed, verify the open state and record observed parent progress. On interruption or uncertain writes, reconcile comment history and state separately and resume at the first unconfirmed action.
+
+Keep advancement blocked until confirmed. Leave unrelated and pre-existing closures untouched.
+
+Restore acceptance in ticket order using the shared implementation procedure. Preserve and isolate all interrupted edits, even in separate files, before validating the repair. Verify, review and commit the same repair-only candidate. If safe isolation is impossible, record the unresolved boundary as blocked. Repeat close-out on the verified repair. Restore the interrupted edits against the repaired baseline, refreshing affected checks and reviews.

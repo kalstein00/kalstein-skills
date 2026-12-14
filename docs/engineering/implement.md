@@ -50,7 +50,7 @@ A run has six steps, in order:
 3. Typecheck often, run single test files as it goes.
 4. Verify affected behavior and consuming boundaries, including required acceptance and live checks. Run the full suite when the release workflow requires it or you explicitly request it.
 5. Run [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md), then commit to the current branch.
-6. For a standalone GitHub ticket, post the completion evidence, read back the comment, and return its URL. Conversation-only work finishes with the report. In `implement-tickets`, the current session records the evidence in the batch checkpoint. In `implement-spec`, workers return evidence to their orchestrator.
+6. For a standalone GitHub ticket, post the completion evidence, read back the comment, and return its URL. Conversation-only work finishes with the report. In `implement-tickets`, the current session reuses the batch's current ticket details and returns the commit and evidence for batch close-out. In `implement-spec`, workers return evidence to their orchestrator.
 
 One run covers one ticket. The tickets [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, so you can discard the previous ticket's context.
 

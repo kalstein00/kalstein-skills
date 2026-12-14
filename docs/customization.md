@@ -89,7 +89,7 @@ The 2026-11-05 follow-up uses the same `Verification` entries to record material
 
 ### Current implement-tickets execution
 
-The invoking session implements the ordered ticket list on one branch. A durable checkpoint holds the batch scope, completion condition, progress and evidence. Each new batch confirms and saves the model and reasoning effort for the independent Standards and Spec reviewers. Repeating the ordered list in the original checkout and branch resumes unfinished work after reconciliation with Git, the tracker and verification evidence. The [batch workflow](../skills/engineering/implement-tickets/SKILL.md) defines the current execution contract and supersedes the worker and queue policies recorded below.
+The invoking session implements the ordered ticket list on one branch. A durable checkpoint holds the batch scope, completion condition, progress and evidence. The [checkpoint protocol](../skills/engineering/implement-tickets/CHECKPOINT.md) resolves and saves reviewer settings from explicit overrides, saved values, project defaults and host defaults. The invoking session uses `close-spec` for each authorized tracker closure. Repeating the ordered list in the original checkout and branch resumes unfinished work after reconciliation with Git, the tracker and verification evidence. The [batch workflow](../skills/engineering/implement-tickets/SKILL.md) defines the current execution contract and supersedes the worker and queue policies recorded below.
 
 ### Decision update, 2026-11-04: per-ticket closure
 
