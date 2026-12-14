@@ -1,3 +1,9 @@
+## 1.4.15
+
+### Patch Changes
+
+- [`45cac4c`](https://github.com/kalstein00/kalstein-skills/commit/45cac4c657126c012aa585de5ec8e4b651f85971) Thanks [@kalstein00](https://github.com/kalstein00)! - Resolve reviewer settings from overrides, checkpoints and defaults. Reuse ticket context across stages and delegate each batch closure to close-spec. Load legacy checkpoint recovery only when needed. Reopen affected batch tickets as soon as a later failure invalidates acceptance.
+
 ## 1.4.14
 
 ### Patch Changes

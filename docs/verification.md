@@ -337,7 +337,7 @@ The Standards and Spec reviews of the ten working-tree files against `e4be9b0` u
 
 For release 1.4.14, the package, both root lockfile version fields and the plugin manifest agreed. All 40 promoted skills matched the manifest and had Codex metadata. Claude CLI 2.1.0 validated both manifests without warnings. Codex CLI 0.177.4 discovered `kalstein-skills@kalstein` 1.4.14 from the local marketplace in an isolated home despite a temporary-directory PATH alias warning. The skills and engineering documentation matched `df5dedb`.
 
-## Ordered ticket workflow simplification (unreleased)
+## Ordered ticket workflow simplification (1.4.15)
 
 A manual walkthrough covered a new batch with project defaults, an effort-only override on resume, a checkout mismatch, an interrupted comment write and closed tickets with pending final checks. The instructions preserve the saved model, stop before writing on mismatches, reconcile existing comments and keep pending checks open. Discussing the skill grants no tracker authority. Two independent fresh contexts then followed the local instructions with mock inputs, without expected answers. These were simulated tool traces, with no live tracker, nested reviewer launches or real batch.
 
@@ -347,3 +347,5 @@ A manual walkthrough covered a new batch with project defaults, an effort-only o
 A follow-up simulation resumed after the failure comment landed. Both reviewers reused the existing comment, verified reopening, scoped the repair to `docs/a.md`, then resumed `docs/b.md` against the repaired baseline. Review identified two additional guards. Pending failure actions now precede input waits after identity and authority checks. All interrupted edits must be isolated before repair verification, even across distinct files. Both Standards and Spec rechecks simulated a lost reopen response, observed the open state without retrying, then isolated the repair before resuming the interrupted edits. Neither reported a remaining blocker for those guards.
 
 Checked skill metadata, explicit invocation, 57 repository links in affected skills and companion pages, page structure and the patch changeset. The version check and Git whitespace check passed. Claude CLI 2.1.39 validated both manifests without warnings. Codex CLI 0.177.4 discovered the local 1.4.14 plugin in an isolated home despite a temporary-directory PATH alias warning. The installed plugin was unchanged.
+
+For release 1.4.15 the package, both root lockfile versions and the plugin manifest agree. Claude CLI 2.1.39 validated both manifests without warnings. Codex CLI 0.177.4 discovered the local 1.4.15 plugin in an isolated home despite a temporary-directory PATH alias warning. Skills and engineering documentation matched commit `45cac4c`.
