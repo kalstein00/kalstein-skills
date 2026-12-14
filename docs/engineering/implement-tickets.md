@@ -1,20 +1,37 @@
 ## What it does
 
-`implement-tickets` runs an explicit ordered ticket list in your current Codex session and checkout. It keeps the ordered ticket URLs and completion condition in one Goal, and records progress in a durable checkpoint. The session verifies, commits, and confirms closure for each ticket before moving on.
+`implement-tickets` works through an ordered list of [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) in your current [session](https://www.aihero.dev/ai-coding-dictionary/session) and checkout. It verifies, commits, and confirms closure for each ticket before moving on. One durable checkpoint holds the ticket order, completion condition, progress and next action.
 
 ## When to reach for it
 
-Invoke `$implement-tickets #101 #102 #103` when you already know the tickets and their order. The host needs native Goal support, and the project needs tracker access to read, comment on, close, and confirm the supplied tickets. Use [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) for a spec's parallel dependency graph.
+- Invoke `$implement-tickets #101 #102 #103` yourself to start or resume a batch in that order. The [skill](https://www.aihero.dev/ai-coding-dictionary/skill) runs only on explicit request.
+- Use [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) for a [spec](https://www.aihero.dev/ai-coding-dictionary/spec)'s parallel dependency graph.
+
+## Prerequisites
+
+The project needs a writable checkout and tracker access to read, comment on, close, and confirm the supplied tickets. The skill reports the checkpoint path in the project's task note or handoff location, defaulting to `.scratch/implement-tickets/` at the checkout root.
 
 ## Common questions
 
-**Can the reviewers use a different model from the implementation session?**
+**Do I need Goal or Persistent mode?**
 
-At the start of every new batch, the skill asks which model and reasoning effort to use for the independent Standards and Spec reviewers. The default is the current session's settings when the runtime exposes them. You can choose, for example, GPT-6.2 Astra at high effort while implementing in GPT-6.2 Sol at low effort. The batch saves both confirmed values and uses them for every review and re-review, including after a continuation.
+No. The session continues directly from each confirmed closure to the next ticket or the final checks. The checkpoint preserves progress across interruptions. Only the host can start another [turn](https://www.aihero.dev/ai-coding-dictionary/turn) automatically.
 
-**How does a long batch recover after an interruption or context compaction?**
+**How do I resume after an interruption?**
 
-The Goal retains the ticket order and completion condition. The checkpoint tracks the current ticket, reviewer settings, checkout and branch, commit and evidence references, tracker state, pending checks, and next action. On continuation, the session checks that the checkout and branch match and reconciles the checkpoint with Git and the tracker. A confirmed commit can be reused if interruption happens before issue closure, and an existing matching completion comment can be reused after an uncertain tracker write. Once the Goal is complete, an explicit invocation can start another batch in the same session.
+Repeat the original command with the full list in the same checkout and branch. You can include the reported checkpoint path. The session rechecks any blocker and compares the saved state with Git, the tracker and verification evidence before taking the next step.
+
+- A verified commit awaiting closure can proceed directly to close-out. If a comment may already have landed, the session checks for it before retrying.
+- If every ticket is closed, the session picks up any outstanding checks on the combined candidate.
+- If the list overlaps another unfinished batch or the branch differs, the session preserves the records and resolves the mismatch before proceeding.
+
+**Can I resume a batch started before the update?**
+
+Yes. Repeat the original list and include the old note's path if it was saved elsewhere. The skill checks Git, the tracker and saved evidence to recover missing status and completion criteria in that note. It keeps the reviewer settings and reports any outstanding checks. If it cannot find the note for a requested resume, it asks for the original path before starting over.
+
+**Can I choose different reviewer settings?**
+
+At the start of every new batch, the skill asks which [model](https://www.aihero.dev/ai-coding-dictionary/model) and [reasoning effort](https://www.aihero.dev/ai-coding-dictionary/effort) to use for the independent Standards and Spec reviewers. The default is the current session's settings when the runtime exposes them. You can choose, for example, GPT-6.2 Astra at high effort while implementing in GPT-6.2 Sol at low effort. The batch saves both confirmed values and uses them for every review and re-review, including after a continuation.
 
 **What must pass before a ticket closes?**
 
@@ -28,7 +45,7 @@ The session records completion and closes each supplied implementation ticket, t
 
 - Each ticket closes in the supplied order with a scoped commit, both independent reviews, and verified acceptance.
 - The next action after an interruption can be recovered from the checkpoint, Git history, and tracker.
-- The Goal completes after all requested closures and passing batch checks on the final combined candidate.
+- The checkpoint shows `completed` only after all requested closures and passing batch checks on the final combined candidate.
 
 ## Where it fits
 

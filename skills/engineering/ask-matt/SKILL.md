@@ -11,7 +11,7 @@ This router keeps its upstream command name in the `kalstein-skills` fork. Read 
 ## Fork extensions
 
 - **UI feature or regression**: `/ui-tdd` owns live reproduction/observation, test-first implementation, actual Agent Browser operation, inspected screenshots, and completion evidence. The official Agent Browser CLI and `/behavior-test`, `/e2e-coverage`, `/test-evidence`, and `/sync-user-manual` provide its reusable capabilities, not separate implementation cycles.
-- **An explicit ordered ticket list in one checkout**: `/implement-tickets` confirms reviewer settings, then runs the ordered list in the current session under one Goal. It checkpoints each ticket's verified commit and confirmed closure before advancing, runs final batch checks, and leaves the parent PRD/spec open. Use `/implement-spec` for a spec's parallel graph instead.
+- **An explicit ordered ticket list in one checkout**: `/implement-tickets` resumes a matching checkpoint or confirms reviewer settings for a new batch. It saves each ticket's verified commit and confirmed closure before advancing, runs final batch checks, and leaves the parent PRD/spec open. Use `/implement-spec` for a spec's parallel graph instead.
 - **Ticket completion evidence or requested closure**: standalone `/implement` posts and confirms a GitHub completion comment after its commit, leaving state and labels unchanged. `/close-spec` checks actual evidence and closes only separately authorized targets.
 - **Finished changes waiting for a scoped commit**: `/git-commit` consumes existing verification/review rather than starting another cycle.
 - **Cause only, without a repair**: `/diagnose` preserves that boundary; `/diagnosing-bugs` supplies the shared evidence loop.
@@ -34,7 +34,8 @@ The route most work travels. You have an idea and want it built.
    - **`/prototype`** to answer the question with throwaway code,
    - **`/handoff`** back what you learned, and reference it from the original idea thread.
 3. **Branch: is this a multi-session build?**
-   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets with blocking edges and an approved handoff of source decisions, acceptance criteria, and verification boundaries. Then work the tickets one of two ways:
+   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets with blocking edges and an approved handoff of source decisions, acceptance criteria, and verification boundaries. Choose how to work the tickets.
+     - **`/implement-tickets`** for a specific ordered list. Repeat the list in the same checkout and branch to resume an unfinished batch.
      - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/implement`** right here, in the same context window.

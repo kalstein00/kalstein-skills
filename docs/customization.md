@@ -54,7 +54,7 @@ Distribute a portable `kalstein-skills` plugin from `kalstein00/kalstein-skills`
 | `impeccable` | Keep as a separately installed third-party tool; transfer relevant adjacent-control consistency and bounded visual inspection to `ui-tdd`. Do not vendor its independent binary/download lifecycle |
 | `implement` | Add route selection, evidence reuse, documentation, full-candidate review, UI completion output, and confirmed GitHub completion comments |
 | `implement-spec` | Retain latest fresh-per-ticket graph orchestration; add per-ticket routes, combined evidence, safe checkout handling, and scoped close-out |
-| `implement-tickets` | Run the ordered ticket batch in the invoking session, with a native Goal, durable checkpoint, configurable independent reviews, per-ticket close-out, and final batch gates |
+| `implement-tickets` | Run the ordered ticket batch in the invoking session with a durable checkpoint, configurable independent reviews, per-ticket close-out, and final batch gates |
 | `improve-codebase-architecture` | Combine upstream report/design vocabulary with evidence-first bounded audit and closed Candidate Register modes |
 | `library-docs` | Generalize pinned copied-source lookup; the target project's CLI/corpus/cache configuration is a prerequisite, not a bundled runtime |
 | `retro` | Retain latest upstream, including writing-for-agents use |
@@ -89,7 +89,7 @@ The 2026-11-05 follow-up uses the same `Verification` entries to record material
 
 ### Current implement-tickets execution
 
-The invoking session implements the ordered ticket list on one branch under a Goal with a durable checkpoint. Each new batch confirms and saves the model and reasoning effort for the independent Standards and Spec reviewers. The checkpoint supports resuming implementation, verification, or tracker close-out against actual evidence. The [batch workflow](../skills/engineering/implement-tickets/SKILL.md) defines the current execution contract and supersedes the worker and queue policies recorded below.
+The invoking session implements the ordered ticket list on one branch. A durable checkpoint holds the batch scope, completion condition, progress and evidence. Each new batch confirms and saves the model and reasoning effort for the independent Standards and Spec reviewers. Repeating the ordered list in the original checkout and branch resumes unfinished work after reconciliation with Git, the tracker and verification evidence. The [batch workflow](../skills/engineering/implement-tickets/SKILL.md) defines the current execution contract and supersedes the worker and queue policies recorded below.
 
 ### Decision update, 2026-11-04: per-ticket closure
 
@@ -119,4 +119,4 @@ Actual verification and its limitations are recorded in [verification.md](verifi
 
 ## Historical ticket orchestration continuation
 
-Earlier ticket batches used dedicated implementation and diagnosis workers and fixed high-effort reviews. Worker-to-parent queue continuation depended on a verified Codex worker lifecycle. A Windows Codex Desktop top-level parent resumed after direct worker notification. The tested path did not support an unloaded spawned parent. Current sequential batches use the Goal and checkpoint described above.
+Earlier ticket batches used dedicated implementation and diagnosis workers and fixed high-effort reviews. Worker-to-parent queue continuation depended on a verified Codex worker lifecycle. A Windows Codex Desktop top-level parent resumed after direct worker notification. The tested path did not support an unloaded spawned parent.

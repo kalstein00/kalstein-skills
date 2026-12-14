@@ -326,3 +326,11 @@ Both skill entrypoints passed metadata and relative file-reference checks. The s
 An additional Node.js check ran the focused assertion in a fresh process against a temporary source file. A presence check accepted the previous result. The strengthened assertion reported the expected mismatch. An equivalent edit preserved the result, and a syntax error failed before the assertion ran. After each probe the original source, including a pending edit, matched byte for byte and the focused test passed.
 
 For release 1.4.13, the package, both root lockfile version fields, and the plugin manifest agreed. Claude CLI 2.1.0 validated both manifests without warnings. Codex listed `kalstein-skills@kalstein` 1.4.13 from the local marketplace in an isolated home. Both packaged skill directories matched the reviewed commit `e2e8f53`.
+
+## Checkpoint recovery for ordered ticket batches (2026-12-14)
+
+Static review covered an explicit new list, a discussion with no tracker writes, resuming a blocked batch with saved reviewer settings, conflicting lists, a different branch at the same HEAD, an uncertain completion comment and pending final checks after the last closure. The instructions leave automatic turn scheduling to the host. No live ticket batch or interrupted tracker write was exercised.
+
+Metadata, explicit invocation, checkpoint instructions, documentation structure, 16 repository references, the patch changeset, `git diff --check` and `npm run check-plugin-version` passed. Claude CLI 2.1.0 validated both manifests without warnings. Codex CLI 0.177.4 discovered `kalstein-skills@kalstein` 1.4.13 from this checkout in an isolated home despite a temporary-directory PATH alias warning. The installed plugin was unchanged.
+
+The Standards and Spec reviews of the ten working-tree files against `e4be9b0` used `code-review` 1.4.13. Follow-up checks confirmed that all five added dictionary links occur at first use and returned HTTP 200. Static comparison with the previous checkpoint format covered a supplied custom path, a missing note, absent status and completion criteria, preserved review settings and final checks still pending after ticket closure. The updated instructions passed the package checks above. Recovery of a live older batch remains untested.

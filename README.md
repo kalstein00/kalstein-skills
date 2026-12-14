@@ -56,7 +56,7 @@ The canonical rules live in [ui-tdd](skills/engineering/ui-tdd/SKILL.md), its [e
 
 ## Sequential ticket completion
 
-Explicitly invoking `implement-tickets` with an ordered ticket list authorizes one batch Goal and per-ticket closure. The current session implements each ticket, runs independent reviews using the confirmed reviewer settings, and checkpoints the verified commit and confirmed tracker closure before advancing. The parent PRD/spec remains open. Acceptance checks run before the corresponding closure, and broad batch gates run on the final candidate. See [the close-out contract](skills/engineering/implement-tickets/CLOSEOUT.md).
+Explicitly invoking `implement-tickets` with an ordered ticket list authorizes closure of those implementation tickets. The current session implements each ticket, runs independent reviews using the confirmed reviewer settings, and checkpoints the verified commit and confirmed tracker closure before advancing. Repeat the same list in the original checkout and branch to resume an unfinished batch. The parent PRD/spec remains open. Acceptance checks run before the corresponding closure, and broad batch gates run on the final candidate. See [the close-out contract](skills/engineering/implement-tickets/CLOSEOUT.md).
 
 ## Project setup and prerequisites
 
@@ -79,7 +79,7 @@ Explicit-only skills run when requested. Other skills can be selected automatica
 - **[handoff](skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document for another agent to pick up.
 - **[implement](skills/engineering/implement/SKILL.md)**: Implement a piece of work based on a spec or set of tickets.
 - **[implement-spec](skills/engineering/implement-spec/SKILL.md)**: Implement the result of /to-spec and /to-tickets in code.
-- **[implement-tickets](skills/engineering/implement-tickets/SKILL.md)**: Implement and close an explicit ordered ticket list in the current session under one Goal.
+- **[implement-tickets](skills/engineering/implement-tickets/SKILL.md)**: Implement and close tickets in the supplied order, resuming unfinished work from a durable checkpoint.
 - **[improve-codebase-architecture](skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[retro](skills/engineering/retro/SKILL.md)**: Conduct a retrospective on a coding session.
 - **[setup-matt-pocock-skills](skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.
