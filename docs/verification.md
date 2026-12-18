@@ -1,3 +1,15 @@
+## Working tree, 2026-12-19: adversarial review
+
+Source base `9ca8db4`. Two independent reviewers used fresh contexts and the working-tree `code-review/SKILL.md` and `BEHAVIOR.md`. They received the same temporary parcel-label repository at `a25ed50`, four tracked edits, untracked `check.js`, the stated contracts and the passing `node check.js` result. Neither received expected findings.
+
+- **Standards** (`/root/sample_standards`) reported one advisory for duplicate classification rules that must change together. It excluded matching carrier adapters because the repository explicitly requires separate ownership. No rule violation or required evidence gap.
+- **Spec** (`/root/sample_spec`) found that printing classified 1000 g as large while preview correctly returned standard. The required 250 g and 1250 g checks passed. It excluded an internal empty-input exception by tracing both public callers. No required evidence gap.
+- Both treated the isolated README typo as a copy edit. A separate Node check confirmed the mismatch at 1000 g, agreement at 999 g and 1001 g, and empty results for both public calls with empty arrays.
+
+This sample exercises the revised prompts on synchronous code. It does not measure detection rates or repeat the historical asynchronous trials.
+
+Metadata, changeset, discovery descriptions, companion structure, 24 local and fork file references, changed prose, `git diff --check` and `npm run check-plugin-version` passed. Claude Code 2.1.39 validated both manifests with no errors or warnings. Codex CLI 0.179.0 discovered this checkout as `kalstein-skills@kalstein` 1.4.15 with process-only local marketplace overrides. The patch changeset is pending. No release or installed cache update was performed.
+
 ## Working tree, 2026-11-12: scoped review inputs
 
 Base `7122fcb219a1c6acda2d00ee09ddf8a7a3cddd1f`. The requested source update bounds standards discovery, sends affected behavior contracts from standards documents to Spec, and delegates copied-library compatibility checks from `EXECUTION.md` to their existing `library-docs` owner. `BEHAVIOR.md`, library evidence semantics, invocation metadata, and version `1.4.8` remain unchanged. Companion pages, router, customization history, and a patch changeset are synchronized. DART's existing `docs/quality/release-early-detection-plan.md` records the accepted allocation; its AGENTS and product code are unchanged.

@@ -2,7 +2,7 @@
 
 `code-review` reviews the complete committed and working-tree candidate along two independent axes. **Standards** checks documented repository rules and the code-smell baseline. **Spec** checks source requirements and established contracts affected by the change. A contract does not leave review scope because the ticket did not repeat it.
 
-For behavior changes, the Spec [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) traces the changed effect through its actual consumers and challenges the guards that claim it is safe. The report keeps defects, unresolved evidence, and advisory suggestions separate. Findings and evidence gaps remain visible under each axis.
+Each [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) looks for counterexamples to the change's assumptions, then tries to disprove its own findings. The report keeps defects, unresolved evidence, and advisory suggestions separate under each axis.
 
 ## When to reach for it
 
@@ -23,6 +23,8 @@ Supply ticket or conversation requirements when available. Without an explicit p
 
 ## Behavior review
 
+An inclusive limit can pass tests on both sides while failing at equality. Spec traces the boundary value from a real caller to the result. An apparent empty-input failure can disappear on the same inspection if every caller handles the empty case first.
+
 The boundary ledger makes the implementation's assumptions checkable. For materially affected stateful or asynchronous behavior, it connects each stage's owner, value identity or coordinate frame, guard, and completion condition. Paths sharing guarantees can be grouped. Literal-copy and mechanical changes with no behavior impact receive a short applicability statement.
 
 The reviewer tries to construct a reachable state where a guard passes but the promised contract is false. Relevant examples include a new request paired with retained old data, a published update not yet installed by its consumer, a captured position applied to another snapshot, or recovery defaults that differ from normal operation. These are conditional review techniques, not a product-specific checklist.
@@ -30,6 +32,10 @@ The reviewer tries to construct a reachable state where a guard passes but the p
 A source-backed ordering guarantee can exclude a counterexample. When external-library semantics decide the outcome, the reviewer follows the project's versioned-documentation route. An unresolved consumer edge receives a precise evidence gap and the smallest observation needed to resolve it. Neither a passing test nor the presence of a readiness flag proves every later stage completed.
 
 ## Common questions
+
+**Does an adversarial review have to find something wrong?**
+
+No. Both reviewers look for the strongest evidence against each potential finding. For example, Standards may flag a business rule duplicated across two functions because maintainers must update both together. If the repository requires independent adapters for two separately owned formats, identical formatting today is no reason to merge them. A design concern stays advisory unless a documented rule is violated.
 
 **Can review rules live in CODING_STANDARDS.md or CONTRIBUTING.md?**
 
@@ -69,7 +75,8 @@ Use the installed plugin's qualified skill name when the host supports it. Comma
 
 - Standards and Spec arrive separately, with source citations for their own findings.
 - A behavior contract found in a coding-standard document is checked by Spec without a repository-wide documentation sweep.
-- Behavioral findings show a triggering sequence and the guard that is missing or insufficient.
+- Behavioral findings show a reachable input or sequence, the expected result and what goes wrong.
+- Design concerns identify a concrete maintenance cost. Findings explain why relevant safeguards or exceptions fall short.
 - The ledger distinguishes request freshness, result identity, consumer application, and observable completion where those stages exist.
 - Known guards can exclude counterexamples, while unsupported assumptions remain specific evidence gaps.
 - A literal documentation edit completes without an unrelated state-machine audit.

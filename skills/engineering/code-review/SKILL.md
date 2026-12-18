@@ -65,7 +65,11 @@ Apply any caller-supplied model/effort settings through the spawn tool, not just
 
 Pass the applicable **Verification** entries and recorded evidence to both reviewers. Review the evidence in place. If it is insufficient, identify the unmet criterion or documented rule and the smallest missing observation. The check owner can supply existing evidence or run the focused check.
 
-Supply relevant domain/ADR pointers alongside the source requirements. Each reviewer derives its conclusions independently; treat the implementer's safety claims as claims to inspect.
+Supply relevant domain/ADR pointers alongside the source requirements. Include this **adversarial review brief** in both prompts:
+
+> Derive your conclusions independently. Identify the assumptions the change relies on for your axis, including unstated ones. Challenge the most consequential first. Look for a concrete case that contradicts each material assumption, even when the implementer's explanation and passing tests agree.
+>
+> Then try to disprove each proposed finding. Check the strongest defense in the applicable rules, surrounding code and evidence. Drop refuted claims. For surviving findings, briefly explain the concrete impact and why any relevant defense falls short. Keep unresolved evidence and advisory concerns separate from confirmed violations or defects. There is no findings quota.
 
 For UI claims, give the Spec reviewer the accepted journey, automated results, final app/candidate identity, inspected screenshot paths, and observations under `ui-tdd`'s [evidence protocol](../ui-tdd/EVIDENCE.md). The reviewer checks coverage and freshness; routine review does not rerun unchanged browser work. Missing required evidence is a finding. A code smell alone cannot expand the requested outcome into unrelated work.
 
@@ -73,14 +77,15 @@ For UI claims, give the Spec reviewer the accepted journey, automated results, f
 
 - The full diff command and commit list.
 - The applicable rules and source references from step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Be concise; preserve substantiated findings and material limits."
+- Cite the file and rule for each documented violation. Check exceptions and skip what tooling enforces.
+- Challenge unnecessary complexity and misplaced responsibilities. Trace a concrete maintenance cost, such as one policy change requiring coordinated edits in multiple owners. Check whether the separation protects a documented boundary or serves independent callers. For supported smells, name the smell, quote the hunk and explain the cost. Keep design judgements advisory and respect repository overrides.
 - Flag an evidence gap on this axis when a documented repository rule requires the missing check or environment. Cite that rule and the affected change.
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The source requirements and pointers to affected established contracts, including those found in standards documents in step 3, with missing sources disclosed.
-- The brief: "Report missing/partial requirements, scope creep, wrong implementations, and regressions of affected established contracts. Cite the violated requirement or contract. For behavior changes, read and apply [BEHAVIOR.md](BEHAVIOR.md) before composing findings, including its boundary ledger and guard challenges. For literal copy or mechanical changes with no behavior impact, state that applicability briefly. Be concise; preserve substantiated findings and material limits."
+- Report missing or partial requirements, scope creep, wrong implementations, and regressions of affected established contracts. Cite the violated requirement or contract. For behavior changes, read and apply [BEHAVIOR.md](BEHAVIOR.md) before composing findings. Challenge ordinary logic as well as stateful or asynchronous paths. For literal copy or mechanical changes with no behavior impact, state that applicability briefly.
 - Check whether the evidence exercises the condition named in Verification and demonstrates the promised outcome. If the check can pass without exercising that condition, name the criterion, what the evidence actually shows, and the observation needed to resolve the gap. A regression caused by the candidate is in scope when it violates an affected established contract even if the ticket does not repeat that contract. Unrelated pre-existing defects and proposed new behavior are advisory.
 
 Missing product requirements limit product acceptance claims; they do not remove the review of affected established contracts.

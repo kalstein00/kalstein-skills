@@ -1,5 +1,9 @@
 # Customization and source integration
 
+## Adversarial review, 2026-12-19
+
+Both [code-review](../skills/engineering/code-review/SKILL.md) reviewers challenge implicit assumptions and try to refute their own findings. Standards ties design concerns to concrete maintenance costs and checks repository exceptions. Spec traces ordinary logic through reachable inputs and outcomes alongside the existing stateful and asynchronous checks. Neither axis has a findings quota.
+
 ## Scoped review inputs, 2026-11-12
 
 Review discovers applicable current standards from project instructions and the candidate's directory ancestry, reads relevant sections, and widens only for a named gap. Behavior contracts found in standards documents are also Spec inputs. The generic behavior-review procedure remains in the skill; historical investigations remain evidence rather than a default documentation sweep.
