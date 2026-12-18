@@ -1,6 +1,6 @@
 # Domain Docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+Follow the project's configured glossary or map. The default paths below can also be `CONTEXT.md` and `CONTEXT-MAP.md` in an existing layout. Keep one vocabulary source per context.
 
 ## Before exploring, read these
 

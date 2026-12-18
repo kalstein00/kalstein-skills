@@ -1,0 +1,2 @@
+skills/engineering/wizard/template.sh text eol=lf
+tests/wizard-env.sh text eol=lf

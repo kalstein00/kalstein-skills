@@ -29,9 +29,10 @@ Third-party services (Stripe, Twilio, etc.) you don't control. The deepened modu
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a port unless at least two adapters are justified (typically production + test). A single-adapter seam is just indirection.
 - **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation, used by its own tests) as well as the external seam at its interface. Don't expose internal seams through the interface just because tests use them.
 
-## Testing strategy: replace, don't layer
+## Preserve fault detection when replacing tests
 
-- Old unit tests on shallow modules become waste once tests at the deepened module's interface exist; delete them.
-- Write new tests at the deepened module's interface. The **interface is the test surface**.
+- Map the distinct failures each old test catches to assertions at the deepened module's interface. Include boundary values, error paths and past regressions.
+- Retire a test only when the replacement passes on the intended behavior and detects the same faults. Reuse prior failing examples. If detection remains uncertain during authorized implementation, call the Skill tool with "tdd" for its focused mutation check. If the tool is unavailable, follow [that procedure](../tdd/SKILL.md#checking-what-a-test-detects) directly. Passing suites and line coverage alone cannot show equivalent detection.
+- Keep unique checks. If the old seam is disappearing, port those cases before removing it. Report unresolved coverage and defer the dependent removal.
 - Tests assert on observable outcomes through the interface, not internal state.
 - Tests should survive internal refactors, since they describe behaviour, not implementation. If a test has to change when the implementation changes, it's testing past the interface.

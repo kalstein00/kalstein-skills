@@ -9,7 +9,7 @@ disable-model-invocation: true
 Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
-- **Triage labels**: the strings used for the five canonical triage roles
+- **Triage labels**: two category roles and five state roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
 
 This is a prompt-driven skill, not a deterministic script. Explore, present unresolved material choices, then write within the user's established authorization. Reuse an existing setup rather than asking settled questions or rewriting accepted routing.
@@ -53,15 +53,11 @@ A GitHub or GitLab tracker needs a reachable repo. When the user picks one and n
 
 **Section B: Triage label vocabulary.** Skip this section entirely if the `triage` skill isn't installed (exploration told you), since an uninstalled skill needs no labels.
 
-If it is installed, ask exactly one question:
+Use [the role mapping](triage-labels.md) for both categories and all five states. Preserve existing mappings, including custom state names in older five-row files. Match missing roles to existing tracker labels before proposing defaults. Ask about ambiguous matches or overrides together. Keep roles distinct and preserve unrelated labels.
 
-> Do you want to keep the default triage labels? (recommended: **yes**)
+**Section C: Domain docs.** Preserve the existing domain owner, map, scope and ADR locations. Adapt all paths and examples in the [domain template](domain.md) to that layout. If multiple owners conflict, resolve the ambiguity before writing. Only choose a new layout when none exists. Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root).
 
-The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
-
-**Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
-
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
+For a new layout with monorepo signals, offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) and confirm which layout they want.
 
 ### 3. Confirm and edit
 
@@ -104,7 +100,7 @@ The block:
 
 Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
 
-When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
+When Section B ran on GitHub or GitLab, show missing mapped labels in the setup draft. Create only authorized missing labels (`gh label create` / `glab label create`) and verify them. Report any unprovisioned labels. Local Markdown uses fields in issue files.
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
@@ -118,4 +114,4 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Report the configured files, their consumers and any outstanding setup. Mention that the user can edit `docs/agents/*.md` directly or rerun setup to reconcile a changed tracker or an older mapping.

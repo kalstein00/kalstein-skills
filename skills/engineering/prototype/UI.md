@@ -59,7 +59,9 @@ Create a single switcher component on the route:
 
 ```tsx
 // pseudo-code, adapt to the project's framework
-const variant = searchParams.get('variant') ?? 'A';
+const variant = searchParams.get('variant');
+// On an existing route, preserve its normal rendering unless explicitly selected.
+if (!['A', 'B', 'C'].includes(variant)) return <OriginalPage {...data} />;
 return (
   <>
     {variant === 'A' && <VariantA {...data} />}
@@ -72,7 +74,7 @@ return (
 
 For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
 
-For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.
+For sub-shape B, only the dedicated `/prototype/<name>` route can default to A instead of rendering an original page.
 
 ### 4. Build the floating switcher
 
@@ -95,14 +97,9 @@ Put the switcher in a single shared component so both sub-shapes can reuse it. L
 
 Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
 
-### 6. Capture the answer and clean up
+### 6. Hand off the comparison
 
-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
-
-- **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from main.
-- **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from main.
-
-The full set of variants is the primary source, so it lands on the throwaway branch, not the bin, since variant components and the switcher left in the main branch rot fast and confuse the next reader.
+Follow the [prototype handoff](SKILL.md). Report the variant URLs and any selection or combination the user made. Keep the normal route unchanged without a prototype parameter. For a separately authorized implementation, verify the real page without the switcher, demo routes or stubs.
 
 ## Anti-patterns
 

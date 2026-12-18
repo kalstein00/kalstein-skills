@@ -1,5 +1,9 @@
 # Customization and source integration
 
+## Workflow safeguards, 2026-12-19
+
+The wizard includes the [upstream saved-value correction](https://github.com/mattpocock/skills/commit/349eb107553f051004ac8fb48323ba4e0e804193) with a [local regression test](../tests/wizard-env.sh). Setup keeps established domain paths and maps categories alongside states. Module consolidation preserves regression checks. A prototype hands off a decision without implicit implementation or publication. Wayfinder owns research answers and delegates each eligible question once. Specs retain open decisions separately from executable work.
+
 ## Adversarial review, 2026-12-19
 
 Both [code-review](../skills/engineering/code-review/SKILL.md) reviewers challenge implicit assumptions and try to refute their own findings. Standards ties design concerns to concrete maintenance costs and checks repository exceptions. Spec traces ordinary logic through reachable inputs and outcomes alongside the existing stateful and asynchronous checks. Neither axis has a findings quota.
