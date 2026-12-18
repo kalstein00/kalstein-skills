@@ -1,3 +1,9 @@
+## Release 1.4.16
+
+Base `e48e983`. The release consumes four patch changesets. Package, both root lockfile entries, plugin manifest, README and changelog agree on 1.4.16. All 40 promoted skills matched the manifest, README links and Codex policies (18 explicit-only, 22 model-invoked). The release changes no skill or test files.
+
+Claude Code 2.1.39 validated the plugin and marketplace manifests without errors or warnings. Codex CLI 0.179.0 discovered `kalstein-skills@kalstein` 1.4.16 from the local source in an isolated home. The temporary home prevented creation of PATH aliases but discovery succeeded. Version sync, Git whitespace checks, both wizard input modes and the benchmark replay passed. Replay used the saved model responses and executed the historical Bash and Node fixtures locally.
+
 ## Paired skill benchmark, 2026-12-19
 
 Compared the [audit baseline](https://github.com/kalstein00/kalstein-skills/commit/1088f049403b8765f118ea73816b2b45f328f711) (A) with [phases 1 through 3](https://github.com/kalstein00/kalstein-skills/commit/c655a20fa0d6902e84891954a819729f4f213c1b) (B). See [reproduction instructions and cases](../tests/skill-benchmark/README.md) and [saved responses, usage and local observations](../tests/skill-benchmark/results.json).

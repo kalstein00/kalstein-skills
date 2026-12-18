@@ -1,3 +1,15 @@
+## 1.4.16
+
+### Patch Changes
+
+- [`1088f04`](https://github.com/kalstein00/kalstein-skills/commit/1088f049403b8765f118ea73816b2b45f328f711) Thanks [@kalstein00](https://github.com/kalstein00)! - Challenge assumptions and try to refute findings in both Standards and Spec review passes. Check ordinary logic for reachable counterexamples and ground design concerns in concrete maintenance costs.
+
+- [`3dd14e1`](https://github.com/kalstein00/kalstein-skills/commit/3dd14e1357f96a60017905df3d9c6bc629adc011) Thanks [@kalstein00](https://github.com/kalstein00)! - Preserve unreadable wizard defaults on blank input, map triage categories and states, and verify replacement tests before removal. Separate prototype decisions from implementation, prevent nested research and automatic pushes, and keep unresolved specs off the ready queue.
+
+- [`c655a20`](https://github.com/kalstein00/kalstein-skills/commit/c655a20fa0d6902e84891954a819729f4f213c1b) Thanks [@kalstein00](https://github.com/kalstein00)! - Load PR examples and UI setup on demand, consolidate ticket and test outputs, clarify skill selection and session boundaries, and respect conversation language and existing domain documents.
+
+- [`69b83ef`](https://github.com/kalstein00/kalstein-skills/commit/69b83ef28485d275f81ea21fe40d399117365999) Thanks [@kalstein00](https://github.com/kalstein00)! - Scale reviewer count and debugging effort to risk, delegate independent work selectively, and reuse verification evidence across ticket and spec implementation.
+
 ## 1.4.15
 
 ### Patch Changes
