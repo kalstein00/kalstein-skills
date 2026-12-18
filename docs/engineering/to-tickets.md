@@ -14,8 +14,8 @@ You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-c
 | --- | --- |
 | You have a spec issue and the build spans several sessions | `/to-tickets`, or `/to-tickets #<spec_issue>` |
 | The plan is only in the conversation, never written up | `/to-tickets` reads the thread directly, no spec needed |
-| The whole change fits in one context window | [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md), skip the tickets |
-| Nothing is decided yet | [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md), then [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) |
+| One outcome fits through verification and needs no separate handoff | [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md), skip the tickets |
+| Nothing is decided yet | [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) to settle the design and recommend the next step |
 | A [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) map has cleared | [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) first, to collapse the map, then `/to-tickets` |
 
 Tickets receive the mapped `ready-for-agent` status after their handoff content passes the shared contract and you approve the breakdown, including its criteria and verification boundaries. Existing accepted decisions carry forward. Don't run [triage](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/triage.md) over them. Triage is for work that arrived from someone else.
@@ -58,7 +58,10 @@ Where even the batches can't stay green alone, they share an integration branch 
 ## Common questions
 
 **It produced twelve tickets for a three-line change.**
-Over-decomposition is the most reported problem with this skill, and many users see it. The [model](https://www.aihero.dev/ai-coding-dictionary/model) defaults to atomic units and loses the grouping that would make them meaningful. The quiz step is where you fix this. Ask it to merge tickets, and it will. There is also a lower limit. If the whole change fits in one context window, you don't need this skill at all. Go straight to [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md).
+Over-decomposition is the most reported problem with this skill, and many users see it. The [model](https://www.aihero.dev/ai-coding-dictionary/model) defaults to atomic units and loses the grouping that would make them meaningful. The quiz step is where you fix this. Ask it to merge tickets, and it will.
+
+- Keep separate tickets when outcomes need different owners or release schedules.
+- If you can implement and verify one outcome in this session and the plan covers the handoff, go straight to [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md).
 
 **The tickets came out one per layer: all the schema in one, all the API in another.**
 This is the failure the vertical-slice rule is written against, and the skill still produces it sometimes. Catch it at the quiz step by asking one question per ticket: what can I demo when this is done? A ticket with no answer is a horizontal slice. Some people add a "demo path" line to each ticket for this reason, and report that it pushes the model toward vertical slices.
@@ -105,10 +108,4 @@ The skill stops at the artifact. Choose the execution flow for your work:
 
 ## Where it fits
 
-`to-tickets` is a step in the main build chain:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-Upstream is [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md), which hands it a settled spec to slice against. Keep the original decisions together while they fit. Preserve their sources before changing sessions. Downstream is [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md), which builds one ticket per fresh session, driving [tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md) for the tests and closing with [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md). [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) is the other way down. It reads the same blocking edges as a task graph and integrates tickets on one branch, parallelizing independent work when useful. When you're unsure which skill or flow fits, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) routes you.
+You can split the agreed plan from [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) directly. Use [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) first if the tickets need a lasting record of shared decisions. [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) can help you choose how to run the approved tickets.

@@ -1,6 +1,6 @@
 ---
 name: ask-matt
-description: Ask which skill or flow fits your situation. A router over the skills in this repo.
+description: Recommend a skill or workflow and explain which step to take next.
 disable-model-invocation: true
 ---
 
@@ -12,14 +12,16 @@ Use the tables to shortlist candidates. Before describing a skill or recommendin
 
 ## Plan and build
 
+When choosing what follows a feature discussion or plan, read and apply the same [plan routing criteria](PLAN-ROUTES.md) as `/grill-with-docs`. Use the table for specific requests and existing ticket workflows.
+
 | User's next need | Route |
 | --- | --- |
 | Set up a missing tracker, triage labels or domain references | `/setup-matt-pocock-skills`. Conversation-only work needs no tracker. |
-| Stress-test an idea | `/grill-with-docs` records agreed domain decisions in a repo and ends with a plan for review. The user starts the next phase separately. `/grill-me` is stateless. `/grilling` is the shared interview, checking available facts and leaving decisions to the user. |
+| Stress-test an idea | `/grill-with-docs` records agreed domain decisions in a repo and ends a feature plan with one recommendation. `/grill-me` is stateless. `/grilling` is the shared interview, checking available facts and leaving decisions to the user. |
 | Resolve uncertainty across sessions | `/wayfinder` maps decision tickets. Carry their decisions into `/to-spec` before decomposing the build. |
 | Settle a question with runnable code | `/prototype` compares throwaway variants. Carry back the decision. Production, Git and tracker work need separate authority. |
 | Classify raw incoming issues | `/triage` checks reports before routing them. Already approved implementation tickets can go directly to implementation. |
-| Prepare a build spanning sessions | `/to-spec` captures scope and unresolved decisions. Drafts and parents awaiting decomposition stay off the ready queue. `/to-tickets` proposes slices with blockers and an approved handoff before publication. |
+| Record or split agreed work | `/to-spec` captures scope and unresolved decisions. Drafts and parents awaiting decomposition stay off the ready queue. `/to-tickets` can split a conversation, plan or spec and requires an approved handoff before publication. |
 | Implement agreed work or one ticket | `/implement` verifies, reviews and commits. Standalone GitHub tickets get a confirmed completion comment and stay open. |
 | Complete a supplied ordered list | `/implement-tickets` resumes on the same checkout and branch, preserving reviewer settings and closing each verified ticket in order. The parent stays open. |
 | Deliver a whole dependency graph | `/implement-spec` integrates on one branch, parallelizing independent tickets when useful. One combined review precedes delivery. |

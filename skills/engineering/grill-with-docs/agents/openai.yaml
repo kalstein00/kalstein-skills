@@ -1,5 +1,5 @@
 interface:
   display_name: "Grill with Docs"
-  short_description: "Grill a design, record decisions, and end with a plan"
+  short_description: "Review a design, plan the work and recommend a next step"
 policy:
   allow_implicit_invocation: false

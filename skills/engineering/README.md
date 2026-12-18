@@ -2,9 +2,9 @@
 
 ## User-invoked
 
-- **[ask-matt](./ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the skills in this repo.
+- **[ask-matt](./ask-matt/SKILL.md)**: Recommend a skill or workflow and explain which step to take next.
 - **[diagnose](./diagnose/SKILL.md)**: Establish a bug's cause from runtime evidence without authorizing a production fix.
-- **[grill-with-docs](./grill-with-docs/SKILL.md)**: Interview the user about a design, document agreed domain decisions, and end with a plan for review.
+- **[grill-with-docs](./grill-with-docs/SKILL.md)**: Interview the user about a design, record domain decisions, and recommend a next step with the plan.
 - **[implement](./implement/SKILL.md)**: Implement a piece of work based on a spec or set of tickets.
 - **[implement-spec](./implement-spec/SKILL.md)**: Implement the result of /to-spec and /to-tickets in code.
 - **[implement-tickets](./implement-tickets/SKILL.md)**: Implement and close tickets in the supplied order, resuming unfinished work from a durable checkpoint.

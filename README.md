@@ -72,10 +72,10 @@ Explicit-only skills run when requested. Other skills can be selected automatica
 
 ### User-invoked
 
-- **[ask-matt](skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the skills in this repo.
+- **[ask-matt](skills/engineering/ask-matt/SKILL.md)**: Recommend a skill or workflow and explain which step to take next.
 - **[diagnose](skills/engineering/diagnose/SKILL.md)**: Establish a bug's cause from runtime evidence without authorizing a production fix.
 - **[grill-me](skills/productivity/grill-me/SKILL.md)**: A relentless interview to sharpen a plan or design.
-- **[grill-with-docs](skills/engineering/grill-with-docs/SKILL.md)**: Interview the user about a design, document agreed domain decisions, and end with a plan for review.
+- **[grill-with-docs](skills/engineering/grill-with-docs/SKILL.md)**: Interview the user about a design, record domain decisions, and recommend a next step with the plan.
 - **[handoff](skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document for another agent to pick up.
 - **[implement](skills/engineering/implement/SKILL.md)**: Implement a piece of work based on a spec or set of tickets.
 - **[implement-spec](skills/engineering/implement-spec/SKILL.md)**: Implement the result of /to-spec and /to-tickets in code.

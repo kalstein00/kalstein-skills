@@ -66,7 +66,7 @@ Distribute a portable `kalstein-skills` plugin from `kalstein00/kalstein-skills`
 | `domain-modeling` | Retain upstream discipline with existing `CONTEXT`/context-map compatibility |
 | `git-commit` | Import scoped finalization and reuse of finished verification/review; repair stays with its owner |
 | `grill-me` | Retain the upstream interview wrapper |
-| `grill-with-docs` | Record domain decisions and end with a reviewable plan. The user starts the next phase separately. |
+| `grill-with-docs` | Record domain decisions and end feature plans with one recommendation using the [criteria shared with ask-matt](../skills/engineering/ask-matt/PLAN-ROUTES.md). The user starts each phase separately. |
 | `grilling` | Keep affirmative recommendations and delegate substantial independent fact finding selectively |
 | `handoff` | Retain upstream entry with compact continuation state, verification freshness, and UI image pointers |
 | `impeccable` | Keep as a separately installed third-party tool; transfer relevant adjacent-control consistency and bounded visual inspection to `ui-tdd`. Do not vendor its independent binary/download lifecycle |

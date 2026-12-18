@@ -13,8 +13,9 @@ Use it when a decision record needs to survive the current [session](https://www
 | Where you are | What to run |
 | --- | --- |
 | You haven't decided anything yet | [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) first |
-| Decided, and the work fits one [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) | [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md): skip the spec |
-| Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) |
+| The change and verification fit one [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) and the plan is sufficient | [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) |
+| One implementation needs a durable agreement | `/to-spec` → `/implement` |
+| Several independently verifiable outcomes need a shared decision record | `/to-spec` → [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) |
 | A [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) map has cleared | `/to-spec #<map_issue>` |
 
 ## Prerequisites
@@ -42,7 +43,7 @@ It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, a
 Only a fully decided spec that can be implemented and verified on its own qualifies for `ready-for-agent`. A draft lists the decisions that block implementation. A parent awaiting a breakdown leaves the ready label to the approved tickets.
 
 **Why not go straight from grilling to `/to-tickets` and skip the spec?**
-Often you should. The spec is worth its step only on multi-session work. Its value is that the tickets are disposable and the spec is not. Each ticket is sized for one fresh context window and then gets deleted or closed, while the spec stays as the one place that records the reasoning behind them. On a single-session change, that gives you nothing, and you pay for an extra synthesis step where the [model](https://www.aihero.dev/ai-coding-dictionary/model) can drift. Go from grilling to `/implement`.
+Go straight to `/to-tickets` when the plan or existing records already supply the decisions each ticket needs. A separate spec earns its place when people need to recover the reasoning and acceptance criteria after the conversation ends or the tickets close.
 
 **I just finished a wayfinder map. What do I feed it?**
 Give it the main map issue, `/to-spec #<map_issue>`, not the individual decision tickets. [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) produces decisions spread across a map, not deliverables. `to-spec` collapses them into one document you can build from. If you loop the map straight into `/implement`, you lose that step.
@@ -72,10 +73,4 @@ A tracker can truncate a large spec. Keep the original discussion available thro
 
 ## Where it fits
 
-`to-spec` is a step in the main build chain, but only on the multi-session branch of it:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-Upstream, [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) makes the decisions that this skill only records, and a finished [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) map joins the chain here. Downstream, [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) cuts the spec into tracer-bullet tickets for [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) to build. When you're unsure which skill or flow fits, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) routes you.
+[grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) can recommend a spec after the interview. A settled [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) map can also supply the decisions. [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) can help decide whether to split the agreed work into tickets.

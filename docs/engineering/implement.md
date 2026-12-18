@@ -106,14 +106,4 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 ## Where it fits
 
-`implement` is the build step of the main chain:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-[To-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) supplies the handoff. [TDD](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md) owns the non-UI behavior loop. [Code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) checks the whole candidate before commit.
-
-That trust is why [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) merges onto the chain at [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
-
-[ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) is the router over the whole set when you are not sure which flow you are in.
+[grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) can recommend `/implement` directly for an agreed change. An executable [spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) or one approved [ticket](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) can also supply the handoff. [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) checks the whole candidate before commit. [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) can help choose a workflow for multiple tickets.

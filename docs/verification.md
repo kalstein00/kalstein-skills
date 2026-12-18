@@ -1,3 +1,11 @@
+## Feature plan recommendations
+
+Compared the 1.4.16 entry points at `675f040` with the working tree using the [eight plan handoff cases](../tests/skill-benchmark/plan-handoff.md). The original interview suggested implementation in prose for the settings case and continued questioning in the multi-session design case. It omitted the expected command in both. With the [shared criteria](../skills/engineering/ask-matt/PLAN-ROUTES.md), both entry points matched all eight expected decisions, including the two cases with no build recommendation.
+
+Used the existing Codex CLI trial helper once per entry point per version, with all eight cases together, instructions inline and answer keys withheld. Manually checked the routes, reasons and stopping points. A separate full reply with the interview and domain instructions included the agreed checkbox scope, order, acceptance criteria, verification and deferred persistence. It recommended `/implement` and stopped. No sample used tools. These samples test written advice, not live skill loading or tracker execution.
+
+Both references resolve to the same bundled file. The manifest and invocation policies cover 40 promoted skills, 18 explicit-only. Both changed skills remain explicit-only. README descriptions, local documentation targets, version sync and Git whitespace checks passed. Claude Code 2.1.39 validated both manifests without warnings or errors. Codex CLI 0.179.0 discovered the local source as `kalstein-skills@kalstein` 1.4.16 in an isolated home. The temporary home blocked PATH alias creation but discovery succeeded.
+
 ## Release 1.4.16
 
 Base `e48e983`. The release consumes four patch changesets. Package, both root lockfile entries, plugin manifest, README and changelog agree on 1.4.16. All 40 promoted skills matched the manifest, README links and Codex policies (18 explicit-only, 22 model-invoked). The release changes no skill or test files.

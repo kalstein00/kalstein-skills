@@ -9,7 +9,8 @@ Type `/ask-matt` when you know the outcome but need help choosing the next step.
 | Situation | Likely recommendation |
 | --- | --- |
 | You want a design interview and a plan | [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) records settled project terminology. [grill-me](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grill-me.md) keeps the interview stateless. |
-| The build spans several [sessions](https://www.aihero.dev/ai-coding-dictionary/session) | [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) captures decisions and open questions. [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) splits approved work into verifiable [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket). |
+| You need to preserve decisions for future [sessions](https://www.aihero.dev/ai-coding-dictionary/session) | [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) captures decisions and open questions. |
+| You need to assign or sequence independently verifiable outcomes | [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) can create [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) from the conversation or an existing [spec](https://www.aihero.dev/ai-coding-dictionary/spec). |
 | You know what to build | [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) handles agreed work. [implement-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-tickets.md) resumes an ordered batch. [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) manages a dependency graph. |
 | You have a failure or a candidate to inspect | [diagnose](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/diagnose.md) investigates a symptom without repair. [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) checks the candidate against standards and requirements. |
 
@@ -27,13 +28,17 @@ A fixed [token](https://www.aihero.dev/ai-coding-dictionary/token) count cannot 
 
 ## Common questions
 
+**Do I need to ask again after `/grill-with-docs`?**
+
+No. The interview already ends with a recommendation. Both skills use the same [criteria](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md#choosing-the-next-step). Ask again if something changes, such as handing the work to a different team.
+
 **Why did the automatic list omit a skill I installed?**
 
 Explicit-only commands can be absent from automatic discovery. The [plugin manifest](https://github.com/kalstein00/kalstein-skills/blob/main/.claude-plugin/plugin.json) lists the promoted set. The router covers that set only.
 
 **Can it recommend skipping a step from the summary alone?**
 
-It checks the relevant `SKILL.md` first. For example, skipping a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) can lose an agreed test boundary. The router should disclose missing instructions.
+It checks the relevant `SKILL.md` first. For example, skipping a spec can lose an agreed test boundary. The router should disclose missing instructions.
 
 **Do I need tracker setup first?**
 

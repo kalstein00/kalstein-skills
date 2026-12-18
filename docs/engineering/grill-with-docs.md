@@ -1,8 +1,8 @@
 ## What it does
 
-`grill-with-docs` interviews you about a design, records agreed domain terms and qualifying architectural decisions, and ends with a plan for your review. Each round builds on the decisions you confirmed in the previous round. The interview reuses prior agreements and revisits them when evidence conflicts.
+`grill-with-docs` interviews you about a design, records agreed domain terms and qualifying architectural decisions, and ends a feature discussion with a plan and one recommended next step. You decide when to start it. Each round builds on the decisions you confirmed in the previous round. The interview reuses prior agreements and revisits them when evidence conflicts.
 
-When the session allows writes, the skill records settled terms and qualifying decisions as you go. The plan appears in chat by default.
+When writes are allowed, settled terms go into the owning domain document. Decisions that are hard to reverse, surprising without context and involve a real trade-off qualify for an ADR. The plan stays in chat unless you request a separate file.
 
 ## When to reach for it
 
@@ -14,7 +14,7 @@ Reach for it at the start of a change, in a repo, when the plan is still fuzzy a
 | --- | --- |
 | You aren't working in a working directory at all | [grill-me](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grill-me.md) |
 | A repo, and a change you can settle in one session | `grill-with-docs` |
-| An effort too big to hold in one session (a greenfield build, a large feature) | [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) |
+| Interdependent design decisions that take multiple sessions to resolve | [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) |
 | A repo with no domain docs at all, and no particular feature in mind | `grill-with-docs`, aimed at the repo rather than a change |
 | A decision blocked on knowledge in someone else's head | [to-questionnaire](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/to-questionnaire.md) |
 
@@ -26,24 +26,31 @@ Follow the project’s existing domain map and ADR conventions. If no layout exi
 
 The skill relies on two bundled skills for the interview and the domain records. [grilling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grilling.md) · [domain-modeling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/domain-modeling.md)
 
-## The paper trail
+## Choosing the next step
 
-Three things come out of a session, and they are not equal.
+The plan covers scope, order, acceptance criteria, verification and deferred decisions. Its last lines name the route and explain which part of your plan justifies it. A [spec](https://www.aihero.dev/ai-coding-dictionary/spec) keeps decisions available to future readers. [Tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) let you assign, sequence and verify separate outcomes. You can need either, both or neither.
 
-| What resolved | Where it lands |
+| What the interview established | Recommended route |
 | --- | --- |
-| A term: the project's own word for a thing | The owning domain document, inline, the moment it resolves |
-| A decision that is hard to reverse, surprising without context, and a real trade-off | An ADR in the configured location |
-| Agreed scope, work order, acceptance criteria, verification, and deferred decisions | The plan in chat. A separate file is optional on request. |
-
-Keep the plan in the conversation when drafting the spec, so details such as ordering guarantees and numeric defaults carry forward from the interview. [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md)
-
-The glossary is the main output. This skill builds domain language: the project's own words, agreed once, so you, the agent and your colleagues do not have to work them out again. Not everyone agrees that this improves agent performance. The strongest objection is that a term and its plain-English expansion get the same result from the [model](https://www.aihero.dev/ai-coding-dictionary/model), and that the vocabulary mainly shortens communication between the humans who share it. On that view the glossary is still valuable, but the value goes to the humans.
+| You can add a setting and verify it after restarting the app in this session | `/implement` |
+| Another team needs the agreed rounding rules later, but the work is one change | `/to-spec` → `/implement` |
+| Search and export can ship separately and an existing spec covers shared permissions | `/to-tickets` |
+| A staged migration needs a shared recovery policy and separately verified releases | `/to-spec` → `/to-tickets` |
+| You need to try two interactions to decide which one works | [`/prototype`](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/prototype.md) |
+| Resolving the design decisions will take several sessions | `/wayfinder` |
 
 ## Common questions
 
+**Do I always run `/to-spec` and `/to-tickets` after the interview?**
+
+No. [Implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) can work directly from the agreed plan. You can also use [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) to split the conversation directly. Each command in a suggested sequence is yours to start separately.
+
+**What if I only wanted to document the domain?**
+
+The session ends with a summary of the agreed model and documents updated. It omits build advice.
+
 **Should I use this or `/wayfinder`?**
-Scope decides it. Use this for anything you can settle in one session; use [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) when the effort is too big to hold in one, and it charts the work as a map of decision [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) first. Wayfinder is slower and denser, and reaching for it on a well-scoped feature is the common mistake. It does not replace this skill, and it can start a grilling session for the parts of the map that suit one.
+Use this if you can settle the design in one session, even if the build takes several. [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) maps interdependent decisions when the design itself needs several sessions.
 
 **It ran, but no `GLOSSARY.md` and no ADRs appeared.**
 Check whether there were new terms or qualifying decisions and whether writing was allowed. The project may already keep terminology in `CONTEXT.md` or a mapped file.
@@ -62,8 +69,9 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 
 ## It's working if
 
-- You get a reviewable plan and the turn ends. A documentation-only session ends with a summary of the agreed model and the documents updated.
-
+- The feature plan ends with one route and a reason you recognize from the discussion.
+- A blocking decision is named before the skill recommends building.
+- No implementation, prototype or tracker work starts at the handoff.
 - Settled terms reach the configured document when writes are allowed.
 - The glossary reads as pure vocabulary (your project's words with tight definitions) and contains no implementation detail or spec-like prose.
 - Questions the codebase can answer get answered by reading the codebase, not asked of you.
@@ -72,10 +80,4 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 
 ## Where it fits
 
-`grill-with-docs` is the head of the main build chain:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-It comes before anything is written down as a spec. It produces the shared understanding and settled vocabulary that [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) then synthesises without interviewing you again. Its close neighbours are [grill-me](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grill-me.md), the same interview with no repo and no files, and [domain-modeling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/domain-modeling.md), the glossary-and-ADR discipline it drives; both use the [grilling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grilling.md) primitive for the interview. Upstream of it, [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) charts efforts too large for one session and can hand parts of the map back down to it. When you're unsure which skill or flow fits, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) routes you.
+Use `grill-with-docs` to settle a design. [Ask Matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) uses the same criteria if you return later to choose the next step. Use [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) to preserve the decisions without repeating the interview.
