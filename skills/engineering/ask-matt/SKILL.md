@@ -6,107 +6,47 @@ disable-model-invocation: true
 
 # Ask Matt
 
-This router keeps its upstream command name in the `kalstein-skills` fork. Read [the fork's execution contract](../implement/EXECUTION.md) when routing implementation; use the target project's existing domain owner, including `CONTEXT.md`, wherever the upstream examples below say `GLOSSARY.md`.
+Recommend the next command in the user's language, explain why it fits and identify any decision or prerequisite that must come first. Stop there. This router covers the fork's promoted skills. It never invokes them or changes project state.
 
-## Fork extensions
+Use the tables to shortlist candidates. Before describing a skill or recommending that the user skip it, read its bundled `SKILL.md`. Explicit-only skills may be absent from automatic discovery. Disclose unavailable sources. For implementation routing, check [the execution contract](../implement/EXECUTION.md). Follow the project's configured terminology, including `CONTEXT.md` or a domain map.
 
-- **UI feature or regression**: `/ui-tdd` owns live reproduction/observation, test-first implementation, actual Agent Browser operation, inspected screenshots, and completion evidence. The official Agent Browser CLI and `/behavior-test`, `/e2e-coverage`, `/test-evidence`, and `/sync-user-manual` provide its reusable capabilities, not separate implementation cycles.
-- **An explicit ordered ticket list in one checkout**: `/implement-tickets` resumes a matching checkpoint or resolves reviewer settings from overrides and defaults for a new batch. It saves each ticket's verified commit and confirmed closure before advancing, runs final batch checks, and leaves the parent PRD/spec open. Use `/implement-spec` for a spec's dependency graph instead.
-- **Ticket completion evidence or requested closure**: standalone `/implement` posts and confirms a GitHub completion comment after its commit, leaving state and labels unchanged. `/close-spec` checks actual evidence and closes only separately authorized targets.
-- **Finished changes waiting for a scoped commit**: `/git-commit` consumes existing verification/review rather than starting another cycle.
-- **Cause only, without a repair**: `/diagnose` preserves that boundary; `/diagnosing-bugs` supplies the shared evidence loop.
-- **Versioned copied library evidence**: `/library-docs` checks resolved dependency versus source identity and the requested function contract using the target project's prepared corpus and CLI. Implementation's shared execution contract checks material use before dependent behavior edits. `/architecture-evidence` produces a deterministic report for review; `/zoom-out` gives read-only orientation in an unfamiliar area.
-- **Create or improve a reusable workflow**: `/write-a-skill` uses `/writing-for-agents` conventions and validates the package's metadata, references, and scenarios.
+## Plan and build
 
-You don't remember every skill, so ask.
+| User's next need | Route |
+| --- | --- |
+| Set up a missing tracker, triage labels or domain references | `/setup-matt-pocock-skills`. Conversation-only work needs no tracker. |
+| Stress-test an idea | `/grill-with-docs` records agreed domain decisions in a repo and ends with a plan for review. The user starts the next phase separately. `/grill-me` is stateless. `/grilling` is the shared interview, checking available facts and leaving decisions to the user. |
+| Resolve uncertainty across sessions | `/wayfinder` maps decision tickets. Carry their decisions into `/to-spec` before decomposing the build. |
+| Settle a question with runnable code | `/prototype` compares throwaway variants. Carry back the decision. Production, Git and tracker work need separate authority. |
+| Classify raw incoming issues | `/triage` checks reports before routing them. Already approved implementation tickets can go directly to implementation. |
+| Prepare a build spanning sessions | `/to-spec` captures scope and unresolved decisions. Drafts and parents awaiting decomposition stay off the ready queue. `/to-tickets` proposes slices with blockers and an approved handoff before publication. |
+| Implement agreed work or one ticket | `/implement` verifies, reviews and commits. Standalone GitHub tickets get a confirmed completion comment and stay open. |
+| Complete a supplied ordered list | `/implement-tickets` resumes on the same checkout and branch, preserving reviewer settings and closing each verified ticket in order. The parent stays open. |
+| Deliver a whole dependency graph | `/implement-spec` integrates on one branch, parallelizing independent tickets when useful. One combined review precedes delivery. |
+| Identify improvements after a session | `/retro` examines the session while its history is available. |
 
-Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
+## Verify and deliver
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+| User's next need | Route |
+| --- | --- |
+| Find the cause of a failure | `/diagnose` is diagnosis only. `/diagnosing-bugs` supplies the evidence loop. Repair requires a request. |
+| Change behavior | `/ui-tdd` for UI or mixed behavior, including live operation and inspected images. `/tdd` for non-UI behavior at agreed seams. Check literal copy or behavior-preserving metadata directly. |
+| Write or judge a focused test | `/behavior-test` writes and runs one test. `/test-evidence` classifies results. `/e2e-coverage` covers target-app journeys and includes classification. Use COVERAGE for existing behavior. |
+| Update user-facing instructions | `/sync-user-manual` reconciles the canonical guide with UI evidence. |
+| Review a candidate | `/code-review` challenges assumptions and refutes unsupported findings separately for Standards and Spec. Fresh reviewer count follows risk and caller policy. |
+| Finish verified changes | `/git-commit` finalizes scoped work. `/pr` writes a body with evidence and merge risk. `/close-spec` verifies completion and closes authorized targets. Push and publication require authority. |
 
-## The main flow: idea → ship
+## Explore, communicate and learn
 
-The route most work travels. You have an idea and want it built.
+| User's next need | Route |
+| --- | --- |
+| Understand a code area | `/zoom-out` maps callers and responsibilities read-only. `/architecture-evidence` measures repository structure and ranks evidence. |
+| Change design | `/improve-codebase-architecture` surveys candidates for deepening. `/codebase-design` shapes a module, interface or seam. `/domain-modeling` resolves vocabulary and architectural decisions. |
+| Establish facts | `/library-docs` checks versioned contracts against copied documentation. `/research` produces cited findings from primary sources. `/to-questionnaire` drafts a Markdown questionnaire for the user to share. |
+| Clarify or learn | `/wait-what` explains the last message in the user's language. `/teach` builds a continuing learning workspace. |
+| Author instructions | `/writing-for-agents` guides agent-facing documents. `/write-a-skill` creates or revises a skill and tests discovery and behavior. |
+| Guide steps only a human can perform | `/wizard` generates an interactive Bash walkthrough. |
 
-1. **`/grill-with-docs`** sharpens the idea by interview in a repo, records domain decisions in the glossary and ADRs, and ends with a plan for review. The user starts the next phase in a separate turn. Use `/grill-me` for the interview outside a working directory.
-2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/handoff`** in both directions (a prototype lives in its own directory, which is exactly what `/handoff` is for; see Phase boundaries):
-   - **`/handoff`** out, then open a fresh session against that file,
-   - **`/prototype`** to answer the question with throwaway code, keeping implementation and publication separate,
-   - **`/handoff`** back what you learned, and reference it from the original idea thread.
-3. **Branch: is this a multi-session build?**
-   - **Yes** → **`/to-spec`** records settled scope and open decisions. Drafts and parents awaiting decomposition stay off the ready queue. Use **`/to-tickets`** for slices with blocking edges and an approved handoff of source decisions, acceptance criteria, and verification boundaries. Choose how to work the tickets.
-     - **`/implement-tickets`** for a specific ordered list. Repeat the list in the same checkout and branch to resume an unfinished batch.
-     - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
-     - **`/implement-spec`** for the whole spec in one run. Integrate a ticket graph on one branch. Work serially on chains and overlapping changes. Use parallel worktrees when ready tickets can run independently.
-   - **No** → **`/implement`** right here, in the same context window.
+## Change sessions
 
-   Either way, implementation selects one route by actual effect: **`/ui-tdd`** for UI/mixed behavior, **`/tdd`** for non-UI behavior at agreed seams, coverage mode for existing behavior, and direct proportionate checks for behavior-preserving documentation, metadata, mechanical, or literal-copy changes. Configuration and wiring that change behavior follow the behavior route. `/implement` closes each task with **`/code-review`**; `/implement-spec` verifies the combined candidate and runs one integration review. UI completion carries actual app actions, observed results, and inspected screenshots. Reach for `/tdd` or `/code-review` directly when only that capability is needed.
-
-   `/code-review` keeps Standards and Spec separate. Both challenge assumptions and try to refute findings. Check simple prose locally, use one fresh reviewer for bounded low-risk logic and two for complex, high-impact or uncertain changes. Ordered batches keep two. Preserve affected contracts, state checks and evidence gaps.
-
-   When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
-
-4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
-
-### Context hygiene
-
-Keep steps 1–3 in **one unbroken context window** (don't compact or clear until after `/to-tickets`) so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket. Run `/retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.
-
-The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/to-tickets`, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
-
-## On-ramps
-
-A starting situation that generates work, then merges onto the main flow.
-
-- **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/implement`** later picks up.
-
-  Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.
-
-- **A specific failure or regression** → **`/diagnosing-bugs`**. Start with available observations and a distinguishing check. Escalate competing, intermittent or performance causes as needed. Repair only when requested. After repair, `/retro` can examine prevention.
-
-- **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
-
-  When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.
-
-## Codebase health
-
-Not feature work, just upkeep.
-
-- **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
-
-## Vocabulary underneath
-
-Two model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
-
-- **`/domain-modeling`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `GLOSSARY.md` a clean glossary.
-- **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.
-
-## Phase boundaries
-
-A **phase** is a chunk of work inside a session: the grilling, the implementation, the QA. At the **boundary** between two of them you have five options, and picking between them is the fuzziest decision in this whole map:
-
-- **Continue**: stay put. Costs nothing, loses nothing.
-- **`/clear`**: empty the window, when nothing here matters to what's next.
-- **`/handoff`** writes a portable markdown file. Narrow: only for a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability.
-- **Subagent**: send a tightly-scoped task to its own window and get a report back.
-- **`/compact`** compresses this context and seeds a fresh session with it. The **default**, at the bottom of the tree rather than the first reach.
-
-Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five questions, the reasoning behind each branch, and why the primary-source cost makes **Continue** the one to rule out first. Make the decision **at** a boundary; mid-phase, continue or split the rest into subagents.
-
-## Standalone
-
-Off the main flow entirely.
-
-- **`/grill-me`**: the same relentless interview as `/grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `/grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.
-- **`/grilling`** is the interview primitive itself: rounds, the frontier, quick facts are checked directly and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/triage`, `/wayfinder` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
-- **`/prototype`** returns a runnable comparison and any decision reached. Production changes, Git operations and tracker updates require their own authority.
-- **`/research`** produces cited Markdown from primary sources. Check focused questions directly. Delegate only by request or for substantial independent reading that benefits from it. Assigned workers read directly. In `/wayfinder` the parent records the answer in the tracker without an automatic Git push.
-- **`/to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill-with-docs` or `/to-spec`.
-- **`/wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
-- **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
-- **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
-- **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
-
-## Precondition
-
-**`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+Keep planning decisions together when they fit. Before changing context, preserve the reasoning, unresolved questions, acceptance boundaries and evidence the next task needs. For a choice among continuing, clearing, `/handoff`, a subagent or compaction, read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md).

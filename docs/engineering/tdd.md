@@ -10,7 +10,7 @@ It writes tests at agreed public boundaries. An accepted spec or ticket that ide
 
 ## When to reach for it
 
-Type `/tdd`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits: building a feature or fixing a bug test-first, or when you say "red-green-refactor".
+Type `/tdd` or ask the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) to build or fix non-UI behavior test-first. Use [ui-tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ui-tdd.md) for UI and mixed outcomes.
 
 Reach for it when there is a concrete behaviour to build, with an input and an observable output, and you want tests that survive a refactor.
 
@@ -58,7 +58,7 @@ Mocks are for system boundaries only: external APIs, time, randomness, sometimes
 
 **Why doesn't it refactor? The description says "red-green-refactor".**
 
-Because the refactor step was removed and the description was not. The removal was deliberate. Agents almost never did the step, and keeping implementation and review in separate sessions works better. Whether the result still counts as TDD by the book matters less than whether the loop produces better code. The mismatch between the trigger phrase and the body is filed as [issue #589](https://github.com/mattpocock/skills/issues/589) and is still open, so "red-green-refactor" continues to work as a phrase that fires the skill. What you get is red-green, with refactoring in [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md).
+“Red-green-refactor” is a discovery phrase. This skill implements RED and GREEN at one agreed seam at a time. [Code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) examines design concerns separately. [Issue #589](https://github.com/mattpocock/skills/issues/589) describes the ambiguity.
 
 **It asked me to choose a test seam and I had no idea which to pick.**
 

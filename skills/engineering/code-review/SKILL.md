@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review committed and working-tree changes since a fixed point along Standards and Spec axes, including regressions of affected established contracts. Scales reviewer count to risk and reports findings and evidence gaps separately. Use for branch, PR, work-in-progress, or review-since requests."
+description: Review branch, PR or work in progress from a fixed point for standards, requirements and affected contracts. Report findings and evidence gaps separately.
 ---
 
 Two-axis review of the committed and working-tree candidate since a fixed point supplied by the user or calling workflow:

@@ -1,6 +1,6 @@
 ---
 name: write-a-skill
-description: Create or update a focused agent skill with valid metadata, progressive disclosure, and tested bundled resources. Use when the user asks to write, build, restructure, or improve a reusable skill.
+description: Create or revise a reusable agent skill, including triggers, invocation policy, bundled resources and validation.
 ---
 
 # Write a Skill

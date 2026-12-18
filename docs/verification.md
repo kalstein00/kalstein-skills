@@ -1,3 +1,14 @@
+## Working tree, 2026-12-19: skill context and language
+
+Base `69b83ef`. The scoped candidate includes the promoted skill and reference edits, discovery indexes, companion pages, fork notes and the patch changeset. The existing research note is excluded. Two independent reviewers used fresh contexts and the working-tree `code-review` instructions for the shared workflow changes.
+
+- **Selection and execution.** Before reading the diff, Spec reviewer `/root/phase3_spec` selected routes from descriptions alone for PR writing, review, commit, test writing, test classification, UI restore repair, glossary lookup and term revision. Instruction simulations covered context pressure versus ample capacity, Korean clarification with a domain map, a broken pinned CLI versus a healthy Electron session, local UI tickets versus native blockers, a skipped run and a documentation PR. Rechecks confirmed the existing domain owner and write scope, conditional session advice, UI recovery and completion gates, and migration dependencies. No remaining Spec finding or required gap.
+- **Standards.** Reviewer `/root/phase3_standards` checked project rules and the smell baseline. Follow-up resolved explicit-only guidance, questionnaire scope, conflicting glossary and ADR defaults, session advice, first-use links and the handoff table. No remaining Standards finding.
+- **Local checks.** All 40 manifest entries matched invocation metadata and both README descriptions, including the corrected `grill-with-docs` entry. The router lists all 39 peers. The split remains 18 explicit-only and 22 model-invoked. All ten PR example blocks matched the originals. Checks covered 17 changed skill pages, local targets and anchors, patch metadata and `git diff --check`. Plugin version sync passed at 1.4.15. Claude Code 2.1.39 validated both manifests without warnings or errors. Codex CLI 0.179.0 discovered the expected local plugin and version.
+- **Size.** Parsed model-invoked descriptions totaled 4,720 characters before and 2,678 after. Across the 40 promoted `SKILL.md` files, the total went from 186,525 to 165,936. These are JavaScript string lengths with LF line endings and outer whitespace trimmed, excluding reference files. They do not measure runtime token use, latency or quality.
+
+This validation covers source, simulated decisions and local packaging. It did not run a host auto-selection benchmark, install a browser, operate a live application or publish a PR or tracker update.
+
 ## Working tree, 2026-12-19: review and execution by risk
 
 Base `3dd14e1`. The candidate covers seven skill entry points, implementation references, discovery metadata, nine companion and routing pages, fork notes and a patch changeset. The pre-existing research note is excluded. Changes to shared workflow instructions warranted two independent reviewers with fresh contexts using the working-tree `code-review/SKILL.md` and its Spec behavior procedure.

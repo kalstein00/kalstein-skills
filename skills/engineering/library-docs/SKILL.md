@@ -1,6 +1,6 @@
 ---
 name: library-docs
-description: Find versioned API and lifecycle contract evidence in a project's copied library documentation, checking resolved dependency and source compatibility. Use when the project has pinned documentation packages; disclose missing preparation or unresolved contracts.
+description: Verify versioned API or lifecycle contracts against a project’s copied library documentation and resolved dependency.
 ---
 
 # Library Docs

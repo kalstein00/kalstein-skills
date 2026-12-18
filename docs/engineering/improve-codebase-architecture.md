@@ -29,9 +29,9 @@ Where it is confusable with siblings:
 
 ## Prerequisites
 
-None to run it. If `GLOSSARY.md` or ADRs in `docs/adr/` exist, it reads them and uses your domain's own nouns. A candidate then reads as "deepen the Order intake module," not "refactor the FooBarHandler."
+The review follows the project’s domain source, context map and ADRs. A candidate can use a name like “Order intake” from those sources.
 
-It writes in two places. The report goes to `<tmpdir>/architecture-review-<timestamp>.html`, outside the repo. During the grilling loop it adds or sharpens terms in `GLOSSARY.md`, and creates that file if it does not exist. It also offers to record a rejected candidate as an ADR, so a future run does not suggest it again.
+The HTML report goes to `<tmpdir>/architecture-review-<timestamp>.html` outside the repo. Recording terms or decisions requires authority to edit project documentation. The project’s existing domain layout is preserved.
 
 ## Depth, and the report that hunts for it
 
@@ -43,7 +43,7 @@ The skill rests on one idea: **depth**. A deep module puts a lot of behaviour be
 
 For each one, it proposes the deepening that fixes it.
 
-Each candidate is a card with the files involved, the friction, a plain-English solution, the benefit in terms of **locality** and **leverage**, a before/after diagram, and a strength badge.
+Each candidate is a card with the files involved, the friction, a solution in the requested report language or the language of your conversation, the benefit in terms of **locality** and **leverage**, a before/after diagram, and a strength badge.
 
 | Badge | What it means for you |
 | --- | --- |
@@ -110,6 +110,6 @@ The skill does not ship a good answer. People often ask for a `TYPESCRIPT.md` wi
 
 - [codebase-design](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/codebase-design.md) owns the depth-and-seam vocabulary that every candidate uses.
 - [grilling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grilling.md) walks the decision tree after you choose a candidate.
-- [domain-modeling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/domain-modeling.md) keeps `GLOSSARY.md` and the ADRs current as you make the decision.
+- [domain-modeling](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/domain-modeling.md) keeps the owning domain document and the ADRs current as you make the decision.
 
 Its output is an idea, which goes back into the main build flow at [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) or [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md). Its counterpart at the end of the main flow is [retro](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/retro.md). This skill improves the code the agent works in, and `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) is the router over the whole set.

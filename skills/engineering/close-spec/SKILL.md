@@ -1,6 +1,6 @@
 ---
 name: close-spec
-description: Verify completion and close a spec or ticket when requested, using current tracker relationships, acceptance criteria, and implementation evidence. Use existing project scope and acceptance evidence without requiring a new issue schema.
+description: Check ticket or spec completion against tracker and implementation evidence. Close only authorized targets and confirm the result.
 ---
 
 # Close Spec

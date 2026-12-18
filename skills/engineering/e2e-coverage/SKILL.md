@@ -1,6 +1,6 @@
 ---
 name: e2e-coverage
-description: Add or update target-authoritative end-to-end coverage for UI acceptance while preserving project fixtures, test catalogs, and app-session lifecycle. Use inside UI implementation or for explicitly requested coverage of existing behavior.
+description: Write and run target-app E2E scenarios for UI acceptance or existing behavior, using project fixtures and session rules.
 ---
 
 # E2E Coverage

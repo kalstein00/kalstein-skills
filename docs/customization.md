@@ -1,5 +1,11 @@
 # Customization and source integration
 
+## Skill context and language, 2026-12-19
+
+[Ask Matt](../skills/engineering/ask-matt/SKILL.md) maps the promoted set by task. Session advice uses available capacity, next-phase work and evidence of lost context. Model-invoked descriptions distinguish adjacent roles. PR visuals and UI runtime setup have conditional references. Tickets share one handoff, test verdicts reference the original run and UI completion follows the evidence protocol.
+
+[Wait What](../skills/productivity/wait-what/SKILL.md) follows the user's language. Domain work respects existing maps, glossary or context documents, ADR conventions and write authority. Project templates and language govern PR bodies.
+
 ## Review and execution by risk, 2026-12-19
 
 [Code review](../skills/engineering/code-review/SKILL.md) always uses both axes. Simple prose permits local review, bounded low-risk work uses one fresh reviewer, and high or uncertain risk uses two. Ordered batches keep their two checkpointed launches. Diagnosis starts with available evidence and escalates when needed. Grilling and research handle quick lookups directly. Spec implementation serializes overlapping work and delegates independent tickets when useful. The [execution contract](../skills/engineering/implement/EXECUTION.md) owns candidate evidence reuse and refresh.

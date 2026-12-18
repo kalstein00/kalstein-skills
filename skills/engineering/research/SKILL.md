@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against primary sources and produce cited Markdown. Use for requested research, documentation or API fact gathering, and delegated reading.
+description: Investigate a question or delegated reading assignment using primary sources and return cited Markdown.
 ---
 
 If you already received the research assignment as a worker, perform it directly and return the cited findings to your caller. Never delegate the assignment again.

@@ -1,6 +1,6 @@
 ## What it does
 
-Classify an actual focused run as RED, GREEN, or COVERAGE. Compile errors, missing fixtures, skips, and retry-only success cannot masquerade as the intended evidence.
+Classify an actual focused run as RED, GREEN, or COVERAGE. Compile errors, missing fixtures, skips, and retry-only success cannot masquerade as the intended evidence. The verdict cites the decisive observation and reuses the run record. A recipient without access gets the underlying command and result too.
 
 ## When to reach for it
 
@@ -20,6 +20,7 @@ No. The relevant assertion, test title, mode, and retry/skip metadata also have 
 
 - RED fails for the intended missing product behavior.
 - GREEN passes the same intended scenario deterministically.
+- COVERAGE records existing behavior without skips or retry-only success.
 
 ## Where it fits
 

@@ -1,6 +1,6 @@
 ---
 name: zoom-out
-description: Orient the user in an unfamiliar code area by mapping the higher-level architecture, ownership, callers, dependencies, and domain concepts. Use when local code context is confusing or the user asks for the bigger picture.
+description: Explain ownership, callers and dependencies in an unfamiliar code area. Use for read-only orientation.
 ---
 
 # Zoom Out

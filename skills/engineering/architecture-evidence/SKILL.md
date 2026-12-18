@@ -1,6 +1,6 @@
 ---
 name: architecture-evidence
-description: Generate reproducible architecture measurements and a bounded evidence queue from a Git repository, or explicitly continue a saved scan. Use when the user requests deterministic metrics, measurement coverage, ranking, or an architecture evidence report. Findings are evidence for later human or agent review, not automatic architecture decisions or refactoring.
+description: Measure Git repository architecture, rank evidence, or resume a saved scan. Use for reproducible metrics and coverage reports.
 ---
 
 # Architecture Evidence

@@ -1,10 +1,10 @@
 ## What it does
 
-Every ticket preserves its source decisions, excluded work, observable acceptance criteria, and verification boundaries for a fresh implementer. UI tickets also include an executable verification scenario and key capture states. The implementer operates the actual app, inspects the selected images, and carries them into the completion response.
+Every ticket preserves its source decisions, excluded work, observable acceptance criteria, and verification boundaries for a fresh implementer. UI tickets also include an executable verification scenario and key capture states. The implementer operates the actual app, inspects the selected images, and carries them into the completion response. Local files and remote issues share the same handoff. The tracker determines how identifiers, dependencies and status are represented.
 
 `to-tickets` takes a plan, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
 
-Every ticket is a **tracer bullet**: a narrow but complete path through every layer of the change (schema, API, UI, tests) that you can demo on its own as soon as it lands. This is what makes the skill different from the obvious way to split work, which is to cut one layer at a time and integrate at the end. It also sizes each ticket to fit in a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), because a [session](https://www.aihero.dev/ai-coding-dictionary/session) that has never seen your spec will pick the ticket up.
+The default is a **tracer bullet**: a narrow but complete path through the layers its outcome needs that you can demo on its own as soon as it lands. Each proposed split has a reason that the user can check before publication. It also sizes each ticket to fit in a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), because a [session](https://www.aihero.dev/ai-coding-dictionary/session) that has never seen your spec will pick the ticket up.
 
 ## When to reach for it
 
@@ -18,7 +18,7 @@ You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-c
 | Nothing is decided yet | [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md), then [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) |
 | A [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) map has cleared | [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) first, to collapse the map, then `/to-tickets` |
 
-Tickets receive `ready-for-agent` after their handoff content passes the shared contract and you approve the breakdown, including its criteria and verification boundaries. Existing accepted decisions carry forward. Don't run [triage](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/triage.md) over them. Triage is for work that arrived from someone else.
+Tickets receive the mapped `ready-for-agent` status after their handoff content passes the shared contract and you approve the breakdown, including its criteria and verification boundaries. Existing accepted decisions carry forward. Don't run [triage](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/triage.md) over them. Triage is for work that arrived from someone else.
 
 ## Prerequisites
 
@@ -39,9 +39,9 @@ The edges are the point of the artifact. They work in two ways, depending on the
 | Tracker | Where the edges live | How you work them |
 | --- | --- | --- |
 | Local markdown | Text in one file per ticket under `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered blockers-first | Top to bottom, by hand |
-| A real tracker (GitHub, Linear) | Native blocking links, or sub-issues where the tracker has them | Any ticket whose blockers are done is on the **frontier** and can be grabbed |
+| A remote tracker | Native blocking links where available, otherwise references in the ticket body. A parent link records origin separately. | Tickets with satisfied prerequisites can join the **frontier**. |
 
-The edges live in the ticket either way. The tracker only decides whether anything can act on them in parallel. `to-tickets` produces the artifact; running it (one session at a time, or a fleet) is your job, not the skill's.
+Both formats describe the same dependencies. The implementation workflow chooses which ready tickets can safely run together.
 
 ## The wide-refactor exception
 
@@ -73,7 +73,7 @@ This is the same kind of problem, [reported in issue #513](https://github.com/ma
 They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, in dependency order, matching the layout the local tracker template already described. The `NN` prefix is a real ticket ID, so `/implement 03` works instead of retyping a long title.
 
 **It kept truncating when it tried to read my spec.**
-A very large spec can outgrow what a tracker issue serves back cleanly. There is no local copy to fall back on, so the agent spends [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) fetching chunks again and never reaches the end. Don't [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) or [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) between `/to-spec` and `/to-tickets`. Run them in the same context window and the agent never has to fetch the spec back.
+A tracker can truncate a large spec. Reuse the complete source while it fits. If the session must change, preserve a reliable reference and the decisions you cannot recover from the tracker. Resolve missing scope before approving tickets.
 
 **The acceptance criteria graded nothing: some passed before any work was done.**
 The handoff check now requires an observable pass/fail result, a verification boundary, and acceptance this ticket can satisfy once its prerequisites hold. New or repaired behavior names the observation expected to fail before implementation. Existing-behavior coverage and direct changes use their own checks without inventing a product failure.
@@ -97,7 +97,7 @@ The skill stops at the artifact. Choose the execution flow for your work:
 
 - Every ticket has an answer to "what can I demo when this is done?", and the answer is behaviour, not a layer.
 - The list comes back to you numbered, with a "Blocked by" line on each, before anything is published.
-- The ticket at the top has no blockers and can be started immediately.
+- The first ticket names any external prerequisites even when it has no blocking tickets.
 - A fresh implementer can find the accepted spec and decisions through stable references or inline content, without the original conversation.
 - Each acceptance criterion has an observable result and a verification check; behavior tests name their accepted public boundaries and catch/miss limits.
 - Each ticket reads like something a fresh session could finish without you in the room.
@@ -111,4 +111,4 @@ The skill stops at the artifact. Choose the execution flow for your work:
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Upstream is [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md), which hands it a settled spec to slice against. Keep both in one context window, with no clear between them. Downstream is [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md), which builds one ticket per fresh session, driving [tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md) for the tests and closing with [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md). [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) is the other way down. It reads the same blocking edges as a task graph and integrates tickets on one branch, parallelizing independent work when useful. When you're unsure which skill or flow fits, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) routes you.
+Upstream is [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md), which hands it a settled spec to slice against. Keep the original decisions together while they fit. Preserve their sources before changing sessions. Downstream is [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md), which builds one ticket per fresh session, driving [tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md) for the tests and closing with [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md). [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) is the other way down. It reads the same blocking edges as a task graph and integrates tickets on one branch, parallelizing independent work when useful. When you're unsure which skill or flow fits, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) routes you.

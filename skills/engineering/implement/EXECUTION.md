@@ -58,4 +58,4 @@ Follow the invoking workflow's delivery and tracker rules. Standalone [implement
 
 ## UI delivery evidence
 
-Follow [the UI evidence protocol](../ui-tdd/EVIDENCE.md) for capture, inspection, redaction and delivery. Reuse the final app evidence for ticket, batch, PR and chat reports while current. Include candidate identity, actions, observations and limits. For visible changes, retain a reopenable screenshot, name the state it shows, give its path in the final response and show it inline when supported. Missing required live proof leaves work incomplete. Publishing images or tracker comments needs established authority.
+Carry [the UI completion response](../ui-tdd/EVIDENCE.md#completion-response) through worker, ticket, batch, PR and chat reports. Reuse the same retained and inspected evidence while current. Redact sensitive information. Publishing images or tracker comments needs established authority.

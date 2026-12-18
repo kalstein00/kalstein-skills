@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Finalize a scoped local Git change by reusing existing review and verification, staging only the intended candidate, and committing it. Push only when explicitly requested. Use when implementation is finished and Git finalization remains; review and repair belong to the owning workflow.
+description: Commit scoped, reviewed changes using existing verification. Use when only Git finalization remains. Push only on explicit request.
 ---
 
 # Git Commit

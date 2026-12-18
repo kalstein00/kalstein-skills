@@ -1,6 +1,6 @@
 ---
 name: sync-user-manual
-description: Synchronize canonical user documentation with changed UI acceptance during implementation or review. Use when changed behavior, E2E/catalog mappings, or an explicit request affects the user guide; Git finalization only consumes completed evidence.
+description: Update the canonical user guide for changed UI behavior, acceptance or E2E mappings, or on explicit request.
 ---
 
 # Sync User Manual

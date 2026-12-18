@@ -10,7 +10,7 @@ Type this skill or let the agent select it for UI behavior, rendering/layout, ac
 
 ## Prerequisites
 
-The target project's runnable app, data, and applicable test/session instructions. The workflow uses a project-approved Agent Browser route when provided. Otherwise, if no CLI is installed, it installs the official CLI on first UI use using Node.js and npm, and installs its browser binary if needed. The CLI supplies its own version-matched core and Electron guides. Required live capability must be available before production UI edits.
+The project supplies the app, test data and session conventions. A healthy session can be reused after checking the actual target, current build and matching CLI instructions. [Runtime setup](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/ui-tdd/RUNTIME.md) covers first use, missing evidence, changed routes, versions or targets, restarts and broken connections. An unavailable live target blocks production UI edits.
 
 ## Common questions
 
@@ -23,7 +23,7 @@ Give the previous and current actions visibly different results.
 
 **Does the plugin install Agent Browser?**
 
-The plugin does not install it at plugin installation time. On the first UI task, the agent uses the project route or an existing CLI; if neither exists, it attempts to install the official CLI. Missing prerequisites or failed installation leave UI work blocked.
+The plugin does not install it at plugin installation time. On the first UI task, the agent uses the project route or an existing CLI; if neither exists, it attempts to install the official CLI. A failed project route retains its pin. Missing prerequisites or failed installation leave UI work blocked.
 
 **Is saving a screenshot enough?**
 

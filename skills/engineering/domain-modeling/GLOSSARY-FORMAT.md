@@ -1,5 +1,7 @@
 # GLOSSARY.md Format
 
+Use this format only where project conventions are missing. Keep the owner and scope resolved by [domain modeling](SKILL.md#resolve-ownership), including mapped `CONTEXT.md` files. The paths below illustrate the default layout.
+
 ## Structure
 
 ```md
@@ -51,10 +53,4 @@ _Avoid_: Client, buyer, account
 - **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
 ```
 
-The skill infers which structure applies:
-
-- If `GLOSSARY-MAP.md` exists, read it to find contexts
-- If only a root `GLOSSARY.md` exists, single context
-- If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
-
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+Follow the configured map to the relevant context. Resolve ambiguous ownership before edits. Create a default root `GLOSSARY.md` only for an authorized first entry in an unconfigured single-context project.

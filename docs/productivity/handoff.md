@@ -19,7 +19,7 @@ There are four triggers, and only four:
 | Sending the work to a colleague | They need something they can read |
 | Forking a side task found mid-phase | You keep working; a second agent takes the fork |
 
-For anything else (same harness, same directory, you are done [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) and moving to implementation), use `/compact`. [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) has the ordered tree over all five options at a phase boundary.
+For work that stays in the same place, [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) weighs available capacity and how much original reasoning the next phase needs.
 
 ## Branching is the use people skip
 
@@ -37,11 +37,16 @@ It deliberately does not carry anything already written down. The document refer
 
 ## Common questions
 
-**Handoff or compact?**
-`/compact` unless something is travelling. Staying on the same task is a compact, not a handoff. When the harness and directory stay the same and you need to stay in the loop, the phase-boundary tree ends at `/compact` most days. `/handoff` does not summarise better. Its advantage is that the result is a file you can carry somewhere `/compact` can't reach.
+**When should I use handoff, compact or clear?**
 
-**So what's the actual difference between compact, clear and handoff?**
-Each one preserves something different. `/compact` compresses this context and continues in a fresh window, so your intent survives. `/clear` empties the window and starts from nothing. That is correct when everything behind you is disposable, and you cannot undo it if it isn't. `/handoff` writes a portable file, so the work survives the move to somewhere else. All three turn a **[primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source)** (the conversation as it happened) into a **[secondary source](https://www.aihero.dev/ai-coding-dictionary/secondary-source)** (a summary of it). Continuing is the only option that doesn't, which is why you rule it out first.
+| Choice | When to use it |
+| --- | --- |
+| Continue | The next phase fits and the original discussion is still useful as a [primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source). |
+| Compact | Space is tight and the task stays in this session. |
+| Handoff | Another person, workspace or tool needs a portable account of the work. |
+| Clear | The earlier context is disposable. |
+
+Compaction and handoff rely on a [summary](https://www.aihero.dev/ai-coding-dictionary/secondary-source), so preserve critical wording and source references first.
 
 **Where did my handoff file go?**
 It goes to the temp directory, which is the most-reported problem with the skill. The skill resolves it as `$TMPDIR`, else `/tmp` (`%TEMP%` on Windows), but the paths are long. Ask for the path back and keep it before you move on. Temp is deliberate, because a handoff is a document in transit, not an artifact you maintain. Temp is also not durable, as the next question explains.

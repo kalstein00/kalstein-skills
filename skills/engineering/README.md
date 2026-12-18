@@ -4,7 +4,7 @@
 
 - **[ask-matt](./ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the skills in this repo.
 - **[diagnose](./diagnose/SKILL.md)**: Establish a bug's cause from runtime evidence without authorizing a production fix.
-- **[grill-with-docs](./grill-with-docs/SKILL.md)**: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+- **[grill-with-docs](./grill-with-docs/SKILL.md)**: Interview the user about a design, document agreed domain decisions, and end with a plan for review.
 - **[implement](./implement/SKILL.md)**: Implement a piece of work based on a spec or set of tickets.
 - **[implement-spec](./implement-spec/SKILL.md)**: Implement the result of /to-spec and /to-tickets in code.
 - **[implement-tickets](./implement-tickets/SKILL.md)**: Implement and close tickets in the supplied order, resuming unfinished work from a durable checkpoint.
@@ -18,23 +18,23 @@
 
 ## Model-invoked
 
-- **[architecture-evidence](./architecture-evidence/SKILL.md)**: Generate reproducible architecture measurements and a bounded evidence queue from a Git repository, or explicitly continue a saved scan. Use when the user requests deterministic metrics, measurement coverage, ranking, or an architecture evidence report. Findings are evidence for later human or agent review, not automatic architecture decisions or refactoring.
-- **[behavior-test](./behavior-test/SKILL.md)**: Write one minimal test through a stable public seam for an explicitly selected RED or COVERAGE cycle. Use as a fundamental capability inside TDD workflows, not as a feature implementation workflow.
-- **[close-spec](./close-spec/SKILL.md)**: Verify completion and close a spec or ticket when requested, using current tracker relationships, acceptance criteria, and implementation evidence. Use existing project scope and acceptance evidence without requiring a new issue schema.
-- **[code-review](./code-review/SKILL.md)**: Review committed and working-tree changes since a fixed point along Standards and Spec axes, including regressions of affected established contracts. Scales reviewer count to risk and reports findings and evidence gaps separately. Use for branch, PR, work-in-progress, or review-since requests.
-- **[codebase-design](./codebase-design/SKILL.md)**: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
-- **[diagnosing-bugs](./diagnosing-bugs/SKILL.md)**: Investigate a specific failure, intermittent bug or performance regression. Use for diagnosis, debugging or repair of a reported symptom. General explanations and proactive audits are outside this workflow.
-- **[domain-modeling](./domain-modeling/SKILL.md)**: Build and sharpen a project's domain model. Use when discussing codebase terminology, editing its GLOSSARY.md or existing CONTEXT.md, or recording an ADR.
-- **[e2e-coverage](./e2e-coverage/SKILL.md)**: Add or update target-authoritative end-to-end coverage for UI acceptance while preserving project fixtures, test catalogs, and app-session lifecycle. Use inside UI implementation or for explicitly requested coverage of existing behavior.
-- **[git-commit](./git-commit/SKILL.md)**: Finalize a scoped local Git change by reusing existing review and verification, staging only the intended candidate, and committing it. Push only when explicitly requested. Use when implementation is finished and Git finalization remains; review and repair belong to the owning workflow.
-- **[library-docs](./library-docs/SKILL.md)**: Find versioned API and lifecycle contract evidence in a project's copied library documentation, checking resolved dependency and source compatibility. Use when the project has pinned documentation packages; disclose missing preparation or unresolved contracts.
-- **[pr](./pr/SKILL.md)**: Use when writing a PR body.
-- **[prototype](./prototype/SKILL.md)**: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
-- **[research](./research/SKILL.md)**: Investigate a question against primary sources and produce cited Markdown. Use for requested research, documentation or API fact gathering, and delegated reading.
-- **[sync-user-manual](./sync-user-manual/SKILL.md)**: Synchronize canonical user documentation with changed UI acceptance during implementation or review. Use when changed behavior, E2E/catalog mappings, or an explicit request affects the user guide; Git finalization only consumes completed evidence.
-- **[tdd](./tdd/SKILL.md)**: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
-- **[test-evidence](./test-evidence/SKILL.md)**: Validate focused test output as deterministic RED, GREEN, or COVERAGE evidence. Use as a fundamental capability inside test-first workflows, not to implement behavior.
-- **[ui-tdd](./ui-tdd/SKILL.md)**: Implement UI features or repair UI regressions test-first, then operate the actual app with Agent Browser and inspect screenshots before reporting completion. Use for interaction, rendering/layout, accessibility behavior, IPC, persistence, or restore changes; literal copy-only edits use direct verification.
-- **[wizard](./wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
-- **[write-a-skill](./write-a-skill/SKILL.md)**: Create or update a focused agent skill with valid metadata, progressive disclosure, and tested bundled resources. Use when the user asks to write, build, restructure, or improve a reusable skill.
-- **[zoom-out](./zoom-out/SKILL.md)**: Orient the user in an unfamiliar code area by mapping the higher-level architecture, ownership, callers, dependencies, and domain concepts. Use when local code context is confusing or the user asks for the bigger picture.
+- **[architecture-evidence](./architecture-evidence/SKILL.md)**: Measure Git repository architecture, rank evidence, or resume a saved scan. Use for reproducible metrics and coverage reports.
+- **[behavior-test](./behavior-test/SKILL.md)**: Write and run one focused public-boundary test in RED or COVERAGE mode. Leave verdicts to test-evidence.
+- **[close-spec](./close-spec/SKILL.md)**: Check ticket or spec completion against tracker and implementation evidence. Close only authorized targets and confirm the result.
+- **[code-review](./code-review/SKILL.md)**: Review branch, PR or work in progress from a fixed point for standards, requirements and affected contracts. Report findings and evidence gaps separately.
+- **[codebase-design](./codebase-design/SKILL.md)**: Find deepening opportunities, design module interfaces and test seams. Use for architecture vocabulary, responsibilities, testability and interface alternatives.
+- **[diagnosing-bugs](./diagnosing-bugs/SKILL.md)**: Diagnose a reported failure, flake or slowdown using runtime evidence. Repair only when requested.
+- **[domain-modeling](./domain-modeling/SKILL.md)**: Resolve conflicting domain terms, refine a project glossary or CONTEXT.md, or record architectural decisions. Exclude passive lookups.
+- **[e2e-coverage](./e2e-coverage/SKILL.md)**: Write and run target-app E2E scenarios for UI acceptance or existing behavior, using project fixtures and session rules.
+- **[git-commit](./git-commit/SKILL.md)**: Commit scoped, reviewed changes using existing verification. Use when only Git finalization remains. Push only on explicit request.
+- **[library-docs](./library-docs/SKILL.md)**: Verify versioned API or lifecycle contracts against a project’s copied library documentation and resolved dependency.
+- **[pr](./pr/SKILL.md)**: Write or revise a pull request body with evidence and merge risk. Excludes publication and PR review.
+- **[prototype](./prototype/SKILL.md)**: Compare throwaway UI, logic or state model variants to settle a design question before production implementation.
+- **[research](./research/SKILL.md)**: Investigate a question or delegated reading assignment using primary sources and return cited Markdown.
+- **[sync-user-manual](./sync-user-manual/SKILL.md)**: Update the canonical user guide for changed UI behavior, acceptance or E2E mappings, or on explicit request.
+- **[tdd](./tdd/SKILL.md)**: Build or repair non-UI behavior test-first at agreed public seams. Use for RED/GREEN and red-green-refactor requests and behavior-driven integration tests.
+- **[test-evidence](./test-evidence/SKILL.md)**: Classify a focused test run as RED, GREEN or COVERAGE using assertion, exit, skip and retry evidence.
+- **[ui-tdd](./ui-tdd/SKILL.md)**: Implement or repair UI and mixed behavior test-first with live app verification and inspected screenshots. Includes layout, accessibility, IPC, persistence and restore.
+- **[wizard](./wizard/SKILL.md)**: Generate an interactive Bash wizard for human-only provisioning, credential setup, migration or cutover steps.
+- **[write-a-skill](./write-a-skill/SKILL.md)**: Create or revise a reusable agent skill, including triggers, invocation policy, bundled resources and validation.
+- **[zoom-out](./zoom-out/SKILL.md)**: Explain ownership, callers and dependencies in an unfamiliar code area. Use for read-only orientation.

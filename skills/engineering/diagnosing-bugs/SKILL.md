@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Investigate a specific failure, intermittent bug or performance regression. Use for diagnosis, debugging or repair of a reported symptom. General explanations and proactive audits are outside this workflow.
+description: Diagnose a reported failure, flake or slowdown using runtime evidence. Repair only when requested.
 ---
 
 # Diagnosing Bugs

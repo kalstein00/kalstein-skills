@@ -1,6 +1,6 @@
 ## What it does
 
-Express one expected outcome through a stable public seam in RED or COVERAGE mode. This capability writes the focused test without implementing production behavior.
+Write and run one test through a stable public seam in RED or COVERAGE mode. The result carries the command, exit code, assertion and skip or retry data forward. A `satisfied` status says the run is available for classification. Production behavior stays unchanged.
 
 ## When to reach for it
 

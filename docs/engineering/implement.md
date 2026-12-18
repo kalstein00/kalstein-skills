@@ -25,7 +25,7 @@ Where the work currently lives decides whether this is the right skill:
 
 | The work is… | Reach for |
 | --- | --- |
-| A ticket on the tracker | `/implement #42`, one ticket per [session](https://www.aihero.dev/ai-coding-dictionary/session), [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) context between tickets |
+| A ticket on the tracker | `/implement #42` in a [session](https://www.aihero.dev/ai-coding-dictionary/session) that can hold the ticket, evidence and review |
 | A spec, not yet split up, and the build spans sessions | [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) first, then `/implement` per ticket |
 | A spec, and the build is small | `/implement` directly against the spec |
 | Only in the conversation you just had, and it's still small | `/implement` right there, in the same window |
@@ -86,9 +86,9 @@ The current fork reviews the complete candidate, including staged, unstaged, and
 
 [Code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) selects reviewer count by risk and caller requirements. You can require independent review even for prose.
 
-**One ticket burned 150k tokens. Am I using it wrong?**
+**Does a long session mean a ticket is too large?**
 
-Probably not. The ticket is more likely too big. A run does codebase exploration, a red-green loop per seam, focused verification, and a review, so a non-trivial ticket exceeding 100k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) is normal rather than a sign something broke. The fix is upstream. Right-size the tickets in [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) so each fits one fresh window. If a single ticket keeps going over, split it rather than raising the [effort](https://www.aihero.dev/ai-coding-dictionary/effort) level.
+Look at whether the remaining work, verification and review fit alongside the decisions you still need. Repeated discovery or forgotten constraints can justify a [handoff](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/handoff.md) or a smaller independently verifiable [ticket](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md). A fixed token count alone cannot decide that.
 
 **`/implement #2` in a fresh session worked on something completely unrelated.**
 

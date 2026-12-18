@@ -60,7 +60,7 @@ Describe the affected public behavior and constraints under implementation and t
 The spec links relevant ADRs and durable decisions so a fresh worker can recover the reasoning. A search for overlapping tracker work is a separate task.
 
 **`/to-tickets` couldn't read my spec: it kept truncating.**
-A tracker issue may not return a very large spec in full, and there is no local copy to use instead. To fix this, do not [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) or [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) between `/to-spec` and `/to-tickets`. Run them in the same window, and `/to-tickets` never has to fetch the spec again.
+A tracker can truncate a large spec. Keep the original discussion available through ticket planning when space allows. Before changing sessions, preserve the complete spec or a verified reference and any decisions missing from it. A truncated response cannot establish the full scope.
 
 ## It's working if
 

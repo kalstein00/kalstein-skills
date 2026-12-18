@@ -1,6 +1,6 @@
 ---
 name: ui-tdd
-description: Implement UI features or repair UI regressions test-first, then operate the actual app with Agent Browser and inspect screenshots before reporting completion. Use for interaction, rendering/layout, accessibility behavior, IPC, persistence, or restore changes; literal copy-only edits use direct verification.
+description: Implement or repair UI and mixed behavior test-first with live app verification and inspected screenshots. Includes layout, accessibility, IPC, persistence and restore.
 ---
 
 # UI TDD
@@ -9,7 +9,7 @@ Own one visible outcome through live observation, RED, implementation, automated
 
 ## Capability and acceptance
 
-1. Resolve the target project's runtime commands, live URL or Electron target, fixture/source data, applicable E2E conventions, and documentation from its instructions and package configuration. Resolve the project-approved Agent Browser wrapper and pinned CLI. If a project route exists, prepare it by the project instructions and preserve its pin; do not substitute a global install. If no project route exists, use an installed CLI, or install the official CLI on first use with `npm install -g agent-browser@latest` when none is available. If npm reports that the package install script was blocked, use npm help to allow that package script and repeat the installation. Verify `agent-browser --version` before proceeding. If the CLI reports that its browser binary is missing, run `agent-browser install` and retry. Report missing Node/npm, installation failures, or unavailable browser dependencies as the exact blocked boundary. Load the resolved CLI's version-matched `skills get core --full` instructions, plus `electron` for Electron targets. Use one unique named session and attach it to the actual non-blank target, including the configured CDP target for Electron. Verify runtime identity and whether the current source/build is loaded. Reuse a healthy session; refresh attachment after restart, disconnect, or target change.
+1. Resolve the project's commands, target, fixtures, session rules and documentation. Use its approved Agent Browser route and pin. For first use, missing setup evidence, a changed route, version or runtime target, a restart or a broken attachment, follow [runtime setup](RUNTIME.md). Reuse a healthy, uniquely named session only after confirming the actual non-blank target, current build and matching CLI instructions (including Electron when applicable).
 2. Record the user journey: prerequisites, starting state, actual UI actions, expected visible result, relevant alternate states, and the evidence each criterion needs. Inspect adjacent live controls and reuse their components, tokens, spacing, geometry, typography, and control states. Honor product language and existing design references.
 3. Before production edits, prove the live gate works. Repair authorized environment issues through the project workflow. If the required CLI, app, data, or attachment remains unavailable, return `blocked` with the exact boundary. An isolated browser rendering of an Electron component is not the actual Electron target.
 
@@ -36,4 +36,4 @@ For UI assertions, tie the visible result to the current action. For example, gi
 
 Reuse compatible app sessions and project fixtures. Follow the project's catalog, app-session ownership, and lifecycle rules when present. Keep focused verification with each ticket, even when a batch parent owns broad final gates. Refresh final live evidence after any change that affects the captured behavior.
 
-Return status (`satisfied` or `blocked`), mode, changed paths, target/candidate identity, RED/GREEN and E2E results, performed actions and observations, inspected screenshot paths, documentation result, and remaining gaps. Follow `EVIDENCE.md` in the final user-visible response. Required live or automated evidence that is unavailable remains incomplete; capture success alone is not acceptance.
+Return `satisfied` or `blocked`, mode and changed paths with the [completion evidence](EVIDENCE.md#completion-response). Identify each required RED/GREEN and E2E result. Missing required proof blocks completion.

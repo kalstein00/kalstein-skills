@@ -10,5 +10,5 @@
 
 ## Model-invoked
 
-- **[grilling](./grilling/SKILL.md)**: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
-- **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+- **[grilling](./grilling/SKILL.md)**: Interview the user in rounds to stress-test a plan, idea or decision. Use for grill requests and design interviews.
+- **[writing-for-agents](./writing-for-agents/SKILL.md)**: Guide wording and context structure for agent-facing instructions, including AGENTS.md, CLAUDE.md and skill prose.
