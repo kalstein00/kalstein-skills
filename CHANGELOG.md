@@ -1,3 +1,9 @@
+## 1.4.17
+
+### Patch Changes
+
+- [`7cb73cb`](https://github.com/kalstein00/kalstein-skills/commit/7cb73cbd769ff11732210838c1641d2443dc5680) Thanks [@kalstein00](https://github.com/kalstein00)! - End feature plans in `grill-with-docs` with one reasoned next step. Share the routing criteria with `ask-matt` so specs and tickets are recommended independently. The user still starts each phase separately.
+
 ## 1.4.16
 
 ### Patch Changes
