@@ -6,7 +6,7 @@ For a visible UI change, the completion report names the state shown in the actu
 
 For a standalone GitHub ticket, the run also posts and confirms a completion comment with acceptance results, verification, commit/delivery state, documentation, evidence references, and limits. UI evidence includes the actual journey and inspected captures. Local-only artifacts are identified as such; posting the comment does not authorize uploading them. The issue stays open with its labels unchanged until you separately request closure.
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it selects the UI, non-UI, or direct verification route, implements the accepted scope, runs [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) at the end, and commits to the current branch.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it selects the UI, non-UI, coverage, or direct verification route, implements the accepted scope, runs [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) at the end, and commits to the current branch.
 
 Accepted decisions carry forward without another planning interview. Before dependent edits, the [ticket handoff contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement/TICKET.md) checks that source decisions, exclusions, acceptance, and verification boundaries can be recovered. A necessary unresolved decision returns to the dispatching parent or standalone user; routine implementation choices remain with the worker.
 
@@ -46,9 +46,9 @@ If the tickets came from [to-tickets](https://github.com/kalstein00/kalstein-ski
 A run has six steps, in order:
 
 1. Read the ticket or spec, recover accepted decisions, and check its handoff and test boundaries.
-2. Select ui-tdd for UI/mixed behavior, tdd for non-UI behavior at agreed seams, or direct proportionate checks for behavior-preserving documentation, metadata, mechanical, and literal-copy changes. Before behavior edits, resolve material function-use contracts and source-version compatibility. Actual behavior takes precedence over file type.
-3. Typecheck often, run single test files as it goes.
-4. Verify affected behavior and consuming boundaries, including required acceptance and live checks. Run the full suite when the release workflow requires it or you explicitly request it.
+2. Select ui-tdd for UI/mixed behavior, tdd for non-UI behavior at agreed seams, coverage for existing behavior, or direct proportionate checks for behavior-preserving documentation, metadata, mechanical, and literal-copy changes. Before behavior edits, resolve material function-use contracts and source-version compatibility. Actual behavior takes precedence over file type.
+3. For coverage alone, classify the focused logic run with [test-evidence](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/test-evidence.md). [E2E coverage](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/e2e-coverage.md) already performs this classification. Keep production behavior unchanged.
+4. Use the [execution contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement/EXECUTION.md) to verify affected behavior and consuming boundaries, including applicable typechecking, acceptance and live checks. Reuse current results through review and commit. Refresh checks when their inputs or covered behavior change. Full suites follow project, release or user requirements.
 5. Run [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md), then commit to the current branch.
 6. For a standalone GitHub ticket, post the completion evidence, read back the comment, and return its URL. Conversation-only work finishes with the report. In `implement-tickets`, the current session reuses the batch's current ticket details and returns the commit and evidence for batch close-out. In `implement-spec`, workers return evidence to their orchestrator.
 
@@ -74,7 +74,7 @@ The implementation remains committed, but tracker delivery is incomplete. The ag
 
 **Can I point it at all my tickets at once, or run several in parallel?**
 
-Not with `/implement`: one invocation, one ticket. For a whole spec in one run, use [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md), which gives each ticket on the ready frontier to a [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) in its own worktree, then merges the results onto one integration branch. Running several `/implement` sessions side by side in one checkout is worse than unsupported. One field report describes a `git commit --amend` in one session landing on another session's commit, a stash vanishing from `refs/stash`, and commits landing on the wrong branch, all in a single afternoon across three issues. The sessions share one working directory, one index, and one HEAD. Users work around this with git worktrees, but `refs/stash` is shared across worktrees too, so worktrees alone do not fix the stash case.
+Use [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) for a whole dependency graph. It handles overlapping tickets in sequence and can run independent work in isolated worktrees. Parallel sessions in one checkout share an index and HEAD, so one session can commit another's changes. For an ordered list with per-ticket closure, use [implement-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-tickets.md).
 
 **Can it open a pull request instead of committing?**
 
@@ -84,7 +84,7 @@ Not built in. It commits straight to the current branch. Several people find thi
 
 The current fork reviews the complete candidate, including staged, unstaged, and new task files against the recorded starting point. A pre-commit candidate does not need an interim commit to become visible. Confirm the same base and path scope reach both review axes; older HEAD-only guidance does not describe the current fork.
 
-Separately, some people do not want the review inside the run at all, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
+[Code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) selects reviewer count by risk and caller requirements. You can require independent review even for prose.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
@@ -112,7 +112,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md), which supplies the non-UI behavior loop; and [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+[To-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) supplies the handoff. [TDD](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md) owns the non-UI behavior loop. [Code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) checks the whole candidate before commit.
 
 That trust is why [wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) merges onto the chain at [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
 

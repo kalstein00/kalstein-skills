@@ -4,40 +4,35 @@ description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
 ---
 
-You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
+Implement the supplied spec and its tickets on one **integration branch**. Use the configured issue tracker. If missing, direct the user to `/setup-matt-pocock-skills`. The invoking session owns the graph, integration, review and delivery.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+## Plan from the graph
 
-The goal is the entire spec implemented on a single **integration branch**, with every ticket resolved the way the issue tracker closes work.
+1. Read the spec and tickets. Record the starting commit, checkout, branch, existing work and authorized targets. Create or verify the integration branch at the intended base. Preserve unrelated work and resolve unexpected state without destructive resets.
+2. Apply [the execution contract](../implement/EXECUTION.md), including [ticket handoff](../implement/TICKET.md) before dispatch. Recover accepted decisions and test boundaries. Identify external prerequisites, cycles and unresolved decisions. Continue unaffected work.
+3. The **frontier** contains unstarted tickets whose external prerequisites are satisfied and whose in-scope blockers have landed with current acceptance evidence. Track pending, in-flight, blocked and accepted tickets locally even while tracker closure awaits PR merge. Recompute after each landing or invalidation.
 
-The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
+## Choose how to execute ready tickets
 
-Start every subagent with a fresh context window.
+- **Serial by default.** Implement directly in the integration checkout for a single ready ticket, dependent chains, shared files or contracts, uncertain overlap, scarce fixtures or limited host capacity.
+- **Parallel when useful.** Group only independent ready tickets with disjoint writes, compatible contracts, isolated runtime resources and enough capacity for concurrent work. Check shared registries, generated files and test state. Give each concurrent ticket its own branch and worktree from a recorded integration tip. Confirm the checkout, base and required fixtures before editing. If isolation fails, serialize safely.
+- Start every subagent with a fresh context window. Supply pointers to the checkout, base, scope, spec, ticket, decisions, instructions and evidence. Use a background implementer per concurrent ticket. Keep integration writes with the parent.
 
-Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
+In either mode, apply [the execution contract](../implement/EXECUTION.md) through ticket-specific verification and documentation. Only after acceptance, make a scoped commit on the verified ticket or integration branch. Return the commit, affected paths, [candidate evidence](../implement/EXECUTION.md#candidate-evidence), [UI results](../implement/EXECUTION.md#ui-delivery-evidence) and deferred integration checks. Keep incomplete tickets blocked. Workers leave review, publication and close-out to the parent and never start nested `implement` cycles.
 
-**Implementer subagents** should be run in the background where possible for maximum concurrency.
+## Integrate one result at a time
 
-## Steps
+1. Verify the branch, base, returned commit and scope against the latest integration tip. Direct commits need no merge. For worker branches the parent handles ordinary fast-forwards and clean merges. Check for semantic collisions even on a clean merge.
+2. Resolve conflicts only from established decisions. For complex reconciliation, optionally assign one fresh specialist an isolated worktree and an explicit scope. Preserve both versions and surface unresolved choices. Keep the parent in charge of landing the result.
+3. Apply [candidate evidence](../implement/EXECUTION.md#candidate-evidence) to all affected tickets on the combined result. Refresh invalidated checks before releasing dependents. A skipped fixture check or stale screenshot cannot prove acceptance. If a prerequisite regresses, pause affected work and revalidate it after repair.
+4. When the tracker closes via PR or the user requests one, open a single draft PR after the first integrated commit (direct or merged) under the established publication authority. Call the Skill tool with "pr" for the body. Link the spec and tickets for closure on merge. Reuse a matching draft on continuation.
 
-1. Read the spec and tickets to understand the task graph.
+## Finish the spec
 
-2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
+Once all tickets are integrated and accepted, run required combined checks and the applicable final suite. Call the Skill tool with "code-review" once over the complete integration candidate against the starting base and spec. Apply the execution contract's fallback when unavailable. Resolve in-scope findings directly and refresh only affected checks and review evidence. Commit scoped repairs on the integration branch. Confirm that the final integration commit contains the complete verified and reviewed task candidate. Required gaps block completion.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+For PR delivery, publish only under established authority. Read back the draft's target and head. Mark it ready only when the target is correct, the head matches the final verified integration commit and required pre-ready checks pass for that commit. If publication, identity or checks are unresolved, keep the draft pending and report the gap. Closure awaits merge.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
-   - confirms its worktree is based on the integration branch before starting; preserves unexpected/dirty state and resolves the base without a destructive reset;
-   - reads [the execution contract](../implement/EXECUTION.md) and applies `ui-tdd` for UI/mixed behavior, `tdd` for non-UI behavior, or direct checks for documentation/metadata; completes ticket-specific tests, required E2E/live screenshots, and documentation;
-   - returns its exact candidate, acceptance evidence, commands/results, inspected screenshot paths and observations, and any deferred integration gates; workers do not start nested `implement`/review/close-out cycles;
-   - merges the integration branch tip into its own branch before reporting done
+Without a PR workflow, call the Skill tool with "close-spec" for each authorized ticket, then for the parent. Require acceptance evidence and confirmed readback. Explicit invocation authorizes bounded close-out only for the established set. Push only under established user or PR delivery authority.
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
-
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
-
-7. Once all tickets are integrated, run the applicable final suite and combined acceptance on the integration candidate. Preserve valid earlier evidence; refresh screenshots/live checks when integration changes the covered UI. Call the Skill tool with `code-review` on the complete integration candidate. Fix in-scope issues in a single fresh **implementer subagent** and rerun only invalidated gates. Missing required evidence keeps the affected work incomplete.
-
-8. If a draft PR exists, mark it ready only after final verification/review; closure awaits merge. Otherwise, apply `close-spec` to the authorized tickets then parent, requiring actual acceptance evidence and readback. Report the integration branch, exact delivery state, performed UI journeys, observations, and inspected images under [the UI evidence protocol](../ui-tdd/EVIDENCE.md). This explicit orchestration authorizes bounded close-out of its established ticket set, not unrelated issues.
-
-9. Clean up only task-created worker worktrees whose commits and evidence are preserved; use managed archive tools when supplied. Preserve blocked work and the integration checkout. Push only under established user/PR delivery authority.
+Report the branch, delivery state, blockers and UI results under the evidence protocol. Clean up only task-created worker worktrees with no outstanding work and preserved commits and evidence. Use managed archive tools when supplied. Preserve blocked work and the integration checkout.

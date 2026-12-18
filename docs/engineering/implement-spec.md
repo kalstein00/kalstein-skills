@@ -1,10 +1,8 @@
 ## What it does
 
-Each fresh ticket worker selects its applicable route and returns acceptance, documentation, and image evidence. The integration candidate gets combined verification and one review; invalidated UI observations are refreshed.
+`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) through one integration branch. It follows the dependency graph, retains each ticket's acceptance evidence and runs one [code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) over the combined candidate.
 
-`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and lands the whole thing in one run. The orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) hands each ticket to an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) working in its own git worktree, merges each finished branch into a single **integration branch**, runs [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) over the result, and resolves the tickets.
-
-It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one. The graph's shape sets the pace, not the tickets' order on the tracker.
+A ticket becomes eligible when its prerequisites are satisfied. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) chooses among eligible tickets by overlap, available workers and test resources.
 
 ## When to reach for it
 
@@ -20,46 +18,45 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 ## Prerequisites
 
 - **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [setup-matt-pocock-skills](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/setup-matt-pocock-skills.md) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
-- **Tickets with blocking edges**, as [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) writes them. Without edges the graph is flat and every ticket starts at once.
-- **A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that runs subagents in the background and gives each one a git worktree.** The skill exists to run tickets at the same time, so on a harness that runs subagents one at a time, it is only a slower `implement`.
+- **A defined ticket set.** The spec and tickets supply decisions, dependencies and verification boundaries. An unresolved prerequisite holds back the affected work.
+- **Capacity for required review.** Parallel implementation is optional. The final review still follows the candidate's risk and caller requirements.
 
 ## The integration branch
 
-Everything lands on one branch. Each implementer:
+| Situation | How work lands |
+| --- | --- |
+| A dependency chain, shared file, uncertain overlap or one available test database | The orchestrator works directly on the integration branch, one ticket at a time. |
+| Ready tickets have independent contracts, separate writes and isolated fixtures | Each concurrent implementer uses a fresh context and its own branch and worktree. |
+| A worker returns a commit | The parent verifies the base and scope, handles ordinary merges and checks for semantic conflicts. |
+| A conflict requires a product decision | The parent preserves the work and raises the decision. It may delegate complex reconciliation in isolation. |
 
-1. confirms its worktree is based on the integration branch before it starts,
-2. selects ui-tdd for UI/mixed behavior, tdd for non-UI behavior, or direct checks for documentation/metadata/copy, retaining its ticket-specific acceptance evidence,
-3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
-
-The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge and marks it ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
-
-Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
+Each ticket retains a scoped commit, acceptance checks and documentation. The parent refreshes evidence affected by integration before releasing dependent work. A tracker that closes through a PR, or a request for one, leads to a draft after the first direct commit or merge under the established publication authority. The PR stays in draft until the target is correct, its head matches the final verified and reviewed integration commit and required pre-ready checks pass. Closure awaits merge.
 
 ## Common questions
 
 **How is this different from running `/implement` on each ticket myself?**
 
-This is the question the skill exists to answer. Before it shipped, people kept building their own versions, and one user described the need: they wanted "subagents implement the tickets" instead of having "to individually create new session and tell them to implement a ticket one by one, when a spec may contain over 5 tickets." With `implement` you are the dispatcher: one [session](https://www.aihero.dev/ai-coding-dictionary/session) per ticket, clearing in between, and keeping track yourself of which tickets are unblocked. `implement-spec` hands that job to one orchestrating session. The price is that you no longer read each ticket's work as it lands; you review the integration branch at the end. To start a run, clear the context and type `/implement-spec` with a pointer to the spec (an issue number or a file path). For a small change with no real graph, skip it and use `implement` directly.
+The orchestrator tracks blockers, selects safe concurrency and verifies the combined result. You can follow one branch instead of coordinating each handoff yourself. For a fixed list with individual ticket closure and resumable checkpoints, use [implement-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-tickets.md).
 
 **Does it need GitHub? I want it to stop at the branch.**
 
-No, not any more. One user who liked the in-progress version had exactly this complaint: "it creates a PR at the end, which requires an online repository like GitHub. I wish it could do the same work offline and stop at the branch where all the work is merged." The run now ends on the integration branch. A PR opens only when the configured tracker closes work through PRs or you ask for one, so on a local markdown tracker the run ends with every ticket resolved and the work merged on the branch.
+No. A local tracker can finish on the integration branch. Without a PR workflow, the agent confirms authorized ticket closure before closing the parent.
 
 **Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
 
-Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
+Reviewing the whole spec midway can make pending tickets look like defects. The orchestrator waits until every ticket is integrated and accepted. It addresses findings directly and refreshes affected checks and review evidence.
 
 **Does it preserve the implementation route inside each worker?**
 
-Yes. Each fresh worker selects the same UI, non-UI, or direct route as implement. Carry already agreed seams in the spec/tickets. UI workers return the actual app journey, observed result, and inspected screenshot paths; integration refreshes evidence invalidated by later changes.
+Yes. Serial and concurrent tickets use the same [execution contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement/EXECUTION.md). UI work retains the actual app journey, observed results and inspected images.
 
 **Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
 
-Worktrees don't remove collisions; they postpone them to merge time. A blocking edge written from ticket text is a guess about which files each ticket will touch, and two tickets on "different parts of the codebase" still share a message catalogue, a config registry, or a type. Each implementer sees only its own ticket and the shared notes, never the other's work in progress, so one user's web and mobile tickets added the same string as `blockedSince` and `blockedOn`. When two frontier tickets touch one shared file, either add a blocking edge between them so they run one after the other, or have the exploration notes fix the exact names each ticket adds.
+A shared message catalogue, configuration registry or public type can connect two otherwise independent tickets. Known overlaps run in sequence. A clean merge still needs a check that the two sides agree on the meaning of shared values.
 
 **Blocked tickets never start, even after their blocker has merged.**
 
-This is a known problem on GitHub. The tracker's blocked-by count only drops when a blocker *closes*, and tickets typically close when the PR merges, which is the end of the run. The tracker is the right source for the starting graph but a stale one mid-run. Tell the orchestrator to track which tickets have merged into the integration branch itself and compute the frontier from that.
+Tracker counts may wait for the PR to merge. The orchestrator checks integrated commits and current acceptance results for in-scope blockers and respects external prerequisites separately.
 
 **Does this replace Sandcastle or an AFK script?**
 
@@ -67,19 +64,18 @@ No. People ask because the skills now reach into implementation: "is Sandcastle 
 
 **A ticket's key test was skipped inside its worktree, and it reported green.**
 
-A worktree holds only what git tracks. Tests that read gitignored fixtures, local databases, or credentials can silently skip there. For a ticket whose verification depends on untracked material, tell the orchestrator to run it in the main checkout instead.
+A worktree can lack ignored fixtures, local databases or credentials. A skipped required check leaves the ticket incomplete. The agent needs a capable checkout and evidence for the actual candidate before advancing.
 
 ## It's working if
 
-- Several implementers are running at once whenever the graph allows, not one after another.
-- A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
-- Each ticket shows its appropriate route and acceptance proof; behavior tickets have RED/GREEN, UI tickets also have final live images, and direct changes have proportionate checks.
-- Merges into the integration branch are fast-forwards, not conflict resolutions.
-- The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
+- Dependent and overlapping tickets run in sequence. Parallel tickets have isolated worktrees and resources.
+- The parent checks ticket acceptance before releasing dependent work.
+- Integration refreshes affected verification, including stale live images.
+- One combined review precedes delivery. Blocked work and its evidence remain available.
 
 ## Where it fits
 
-`implement-spec` is the build step of the main chain, as the parallel alternative to running [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) once per ticket:
+`implement-spec` owns the whole graph in the main chain.
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement-spec → retro

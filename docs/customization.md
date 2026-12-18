@@ -1,12 +1,16 @@
 # Customization and source integration
 
+## Review and execution by risk, 2026-12-19
+
+[Code review](../skills/engineering/code-review/SKILL.md) always uses both axes. Simple prose permits local review, bounded low-risk work uses one fresh reviewer, and high or uncertain risk uses two. Ordered batches keep their two checkpointed launches. Diagnosis starts with available evidence and escalates when needed. Grilling and research handle quick lookups directly. Spec implementation serializes overlapping work and delegates independent tickets when useful. The [execution contract](../skills/engineering/implement/EXECUTION.md) owns candidate evidence reuse and refresh.
+
 ## Workflow safeguards, 2026-12-19
 
 The wizard includes the [upstream saved-value correction](https://github.com/mattpocock/skills/commit/349eb107553f051004ac8fb48323ba4e0e804193) with a [local regression test](../tests/wizard-env.sh). Setup keeps established domain paths and maps categories alongside states. Module consolidation preserves regression checks. A prototype hands off a decision without implicit implementation or publication. Wayfinder owns research answers and delegates each eligible question once. Specs retain open decisions separately from executable work.
 
 ## Adversarial review, 2026-12-19
 
-Both [code-review](../skills/engineering/code-review/SKILL.md) reviewers challenge implicit assumptions and try to refute their own findings. Standards ties design concerns to concrete maintenance costs and checks repository exceptions. Spec traces ordinary logic through reachable inputs and outcomes alongside the existing stateful and asynchronous checks. Neither axis has a findings quota.
+Both [code-review](../skills/engineering/code-review/SKILL.md) axes challenge implicit assumptions and try to refute their own findings. Standards ties design concerns to concrete maintenance costs and checks repository exceptions. Spec traces ordinary logic through reachable inputs and outcomes alongside the existing stateful and asynchronous checks. Neither axis has a findings quota.
 
 ## Scoped review inputs, 2026-11-12
 
@@ -49,19 +53,19 @@ Distribute a portable `kalstein-skills` plugin from `kalstein00/kalstein-skills`
 | `architecture-evidence` | Import the complete tracked portable scanner package and its references/tests; retain its own pinned runtime/tool preparation |
 | `behavior-test` | Import the narrow public-seam test capability |
 | `close-spec` | Generalize acceptance-based authorized closure and state readback; require UI evidence |
-| `code-review` | Retain latest upstream standards search and fresh review contexts; add full worktree/new-file candidate, caller policy, and UI evidence handling |
+| `code-review` | Select fresh reviewer count by risk and caller policy. Keep both axes, the full candidate and UI evidence. |
 | `codebase-design` | Retain current upstream; local entrypoint has no additional operative rules |
 | Source-project E2E coverage | Distribute as `e2e-coverage`; each target project's E2E catalog/session/fixture rules remain authoritative |
-| `diagnose` | Preserve explicit diagnosis-only entry; latest `diagnosing-bugs` owns the evidence loop and forced-mutation check |
+| `diagnose` | Preserve explicit diagnosis-only entry. `diagnosing-bugs` owns the evidence loop. |
 | `domain-modeling` | Retain upstream discipline with existing `CONTEXT`/context-map compatibility |
 | `git-commit` | Import scoped finalization and reuse of finished verification/review; repair stays with its owner |
 | `grill-me` | Retain the upstream interview wrapper |
 | `grill-with-docs` | Record domain decisions and end with a reviewable plan. The user starts the next phase separately. |
-| `grilling` | Retain upstream's newer affirmative recommendations and fresh subagent contexts |
+| `grilling` | Keep affirmative recommendations and delegate substantial independent fact finding selectively |
 | `handoff` | Retain upstream entry with compact continuation state, verification freshness, and UI image pointers |
 | `impeccable` | Keep as a separately installed third-party tool; transfer relevant adjacent-control consistency and bounded visual inspection to `ui-tdd`. Do not vendor its independent binary/download lifecycle |
 | `implement` | Add route selection, evidence reuse, documentation, full-candidate review, UI completion output, and confirmed GitHub completion comments |
-| `implement-spec` | Retain latest fresh-per-ticket graph orchestration; add per-ticket routes, combined evidence, safe checkout handling, and scoped close-out |
+| `implement-spec` | Schedule by dependencies and overlap, use isolated parallel workers where useful, and verify one integration candidate before scoped close-out |
 | `implement-tickets` | Run the ordered ticket batch in the invoking session with a durable checkpoint, configurable independent reviews, per-ticket close-out, and final batch gates |
 | `improve-codebase-architecture` | Combine upstream report/design vocabulary with evidence-first bounded audit and closed Candidate Register modes |
 | `library-docs` | Generalize pinned copied-source lookup; the target project's CLI/corpus/cache configuration is a prerequisite, not a bundled runtime |

@@ -5,7 +5,7 @@
 ## When to reach for it
 
 - Invoke `$implement-tickets #101 #102 #103` yourself to start or resume a batch in that order. The [skill](https://www.aihero.dev/ai-coding-dictionary/skill) runs only on explicit request.
-- Use [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) for a [spec](https://www.aihero.dev/ai-coding-dictionary/spec)'s parallel dependency graph.
+- Use [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md) for a [spec](https://www.aihero.dev/ai-coding-dictionary/spec)'s dependency graph with optional parallel work.
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ Yes. You can specify a reviewer [model](https://www.aihero.dev/ai-coding-diction
 3. The project default
 4. The host default reported by the runtime
 
-For example, asking for high effort on resume keeps the saved model. Both reviewers use the resulting settings for future reviews. Before editing, the skill checks host support and asks only when a value is missing or unsupported.
+For example, asking for high effort on resume keeps the saved model. Even a documentation-only batch ticket keeps two independent reviewers. Both use the resulting settings for future reviews. Before editing, the skill checks host support and asks only when a value is missing or unsupported.
 
 **What must pass before a ticket closes?**
 

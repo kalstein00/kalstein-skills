@@ -2,7 +2,9 @@
 
 This fork also routes UI evidence, sequential ticket batches, scoped closure/finalization, copied-library lookup, architecture measurement, and focused skill authoring. The upstream command name stays compatible.
 
-The ticket flow now carries source decisions, acceptance criteria, and verification boundaries into a fresh implementer. Implementation routes follow actual behavior before file type, so a configuration change can require the UI or non-UI behavior route.
+The ticket flow now carries source decisions, acceptance criteria, and verification boundaries into implementation. Implementation routes follow actual behavior before file type, so a configuration change can require the UI or non-UI behavior route.
+
+[Code review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) keeps two passes and varies the number of fresh reviewers with risk. [Diagnosis](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/diagnosing-bugs.md) starts from the specific symptom and available evidence. A request for the cause alone leaves production behavior unchanged.
 
 Standalone [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) posts and confirms completion evidence on its GitHub ticket after committing. Issue state and labels stay unchanged; requested closure belongs to [close-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/close-spec.md). Batch orchestrators retain ownership of their tracker writes.
 
@@ -33,10 +35,10 @@ The tracker-dependent routes (triage, `to-spec`, `to-tickets`, `implement`) assu
 
 The skill's leading word is **flow**, a path *through* the skills rather than a single skill. When you name your situation, the router places you at a step on a flow. That is a different answer from "here is the skill that matches your keywords". There are five kinds of route, and the skill itself describes them in full:
 
-- **The main flow**, idea to ship. Grill, spec, tickets, implement (one ticket at a time, or the whole task graph in parallel with [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md)), review, then [retro](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/retro.md), which feeds what the build taught back into the agent's environment. It has two branches. One is a prototype detour, for when a question needs runnable code to settle it. The other is the spec-and-tickets split, which is only worth its cost when the build spans more than one session.
+- **The main flow**, idea to ship. Grill, spec, tickets, implement (one ticket at a time, or the dependency graph using [implement-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-spec.md)), review, then [retro](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/retro.md), which feeds what the build taught back into the agent's environment. It has two branches. One is a prototype detour, for when a question needs runnable code to settle it. The other is the spec-and-tickets split, which is only worth its cost when the build spans more than one session.
 - **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports, something broken, or an effort too foggy and too large to hold in one session.
 - **Codebase health**, upkeep rather than feature work. [improve-codebase-architecture](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/improve-codebase-architecture.md) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
-- **Standalones** include a runnable prototype, a questionnaire and cited research. Choosing a prototype leaves production and Git work up to you. A research worker reads directly and returns its findings without delegating again.
+- **Standalones** include a runnable prototype, a questionnaire and cited research. Choosing a prototype leaves production and Git work up to you. Interviews and research use direct lookups for quick facts. A delegated researcher returns findings without delegating again.
 - **A vocabulary layer underneath**, the two references the other skills pull in when the words rather than the process are the problem.
 
 ## The phase boundary

@@ -1,140 +1,39 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Investigate a specific failure, intermittent bug or performance regression. Use for diagnosis, debugging or repair of a reported symptom. General explanations and proactive audits are outside this workflow.
 ---
 
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+Establish the requested outcome first. A general explanation can be answered directly. For a concrete symptom, investigate only as far as the evidence and requested outcome require. Diagnosis alone, including `diagnose`, authorizes no production fix. When called by another workflow, return observations to that owner without starting a nested repair cycle.
 
-Establish mutation authority first. A diagnosis/explanation request ends with cause, evidence, and remaining uncertainty, before Phase 5 production repair. For an authorized fix, read [the execution contract](../implement/EXECUTION.md) and carry the minimized reproduction into its required route. UI regression work retains live reproduction, focused E2E RED/GREEN, and final inspected screenshots; a logic harness cannot replace the UI acceptance boundary.
+## Locate the failure
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+Record expected and observed behavior, input, environment and version. Reuse relevant triage results, traces, tests and agreed acceptance criteria. Read project instructions, the relevant domain vocabulary and ADRs. Inspect source, callers and recent changes early to locate a useful observation. Treat a plausible source explanation as a hypothesis until runtime evidence distinguishes it.
 
-## Redact
+Keep credentials in the environment. Redact secrets, tokens, personal data and headers before sharing any command, output or artifact. Capture only necessary data. Use isolated, bounded probes. Avoid side effects on shared systems and obtain explicit authority before any production instrumentation.
 
-This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
+## Choose a distinguishing observation
 
-If the redacted output is not enough to diagnose the bug, say so and ask the user.
+Prefer a focused test, CLI fixture, local request, browser journey or sanitized replay that exercises the reported path. Assert the exact symptom. Preserve the original scenario. Use [the interactive template](scripts/hitl-loop.template.sh) when an essential action needs a human.
 
-## Phase 1: Build a feedback loop
+| Situation | Next step |
+| --- | --- |
+| Clear, reproducible failure | State the suspected cause and what would refute it. Check a contrasting input or inspect the failing boundary. Stop investigating once the observation explains the symptom and rules out material alternatives. |
+| Competing causes or contradictory evidence | Rank plausible explanations by evidence, predict where their outcomes diverge, then vary one factor at a time. Shrink inputs only while it improves discrimination and preserves the failure. Compare known versions or bisect when useful. |
+| Intermittent failure | Pin seed, time and starting state where possible. Bound attempts by cost and risk. Capture ordering and identity across the suspected boundary. Report failures per attempt under each condition and residual uncertainty. A quiet run cannot establish a repair. |
+| Performance regression | Establish a comparable baseline before editing. Hold workload, configuration and warm-up consistent. Measure variation and use profiles, query plans or version comparisons to identify the cause. Repeat the same measurements after repair. |
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
+Combine branches as needed. Escalate a failed prediction to competing explanations. Prefer a debugger or a targeted probe tied to a prediction. Tag each temporary log with a unique prefix such as `[DEBUG-a4f2]`.
 
-Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
+If reproduction fails, distinguish a failure observed in a supplied trace from a local reproduction. Report attempts, supported inferences and the smallest missing observation or access. Leave unconfirmed causes tentative. Ask only for evidence you cannot safely obtain yourself.
 
-### Ways to construct one, in roughly this order
+## Repair only when requested
 
-1. **Failing test** at whatever seam reaches the bug: unit, integration, e2e.
-2. **Curl / HTTP script** against a running dev server.
-3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
-4. **Headless browser script** (Playwright / Puppeteer) that drives the UI and asserts on DOM/console/network.
-5. **Replay a captured trace.** Save a real network request / payload / event log to disk; replay it through the code path in isolation.
-6. **Throwaway harness.** Spin up a minimal subset of the system (one service, mocked deps) that exercises the bug code path with a single function call.
-7. **Property / fuzz loop.** If the bug is "sometimes wrong output", run 1000 random inputs and look for the failure mode.
-8. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so you can `git bisect run` it.
-9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
-10. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. Captured output feeds back to you.
+Apply [the execution contract](../implement/EXECUTION.md) once. For UI or mixed work call the Skill tool with "ui-tdd" in regression mode. For non-UI behavior call it with "tdd". Reuse a qualifying failing test at the accepted public seam. Otherwise establish RED for this symptom before production edits. If no faithful seam or required reproduction is available, identify the gap and leave the repair blocked. If a temporary mutation is needed to check detection, verify the edit against the original and follow the selected route’s focused mutation procedure.
 
-Build the right feedback loop, and the bug is 90% fixed.
+Prove deterministic GREEN and recheck the original scenario. UI regressions retain `ui-tdd` live reproduction, focused target E2E RED/GREEN, final live journey and inspected screenshots. Carry valid observations forward.
 
-### Tighten the loop
+## Finish every exit
 
-Treat the loop as a product. Once you have _a_ loop, **tighten** it:
-
-- Can I make it faster? (Cache setup, skip unrelated init, narrow the test scope.)
-- Can I make the signal sharper? (Assert on the specific symptom, not "didn't crash".)
-- Can I make it more deterministic? (Pin time, seed RNG, isolate filesystem, freeze network.)
-
-A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight, a debugging superpower.
-
-### Non-deterministic bugs
-
-The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it's debuggable.
-
-### When you genuinely cannot build a loop
-
-Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
-
-### Completion criterion: a tight loop that goes red
-
-Phase 1 is done when the loop is **tight** and **red-capable**: you can name **one command** (a script path, a test invocation, a curl) that you have **already run at least once** (show the invocation and its output, redacted), and that is:
-
-- [ ] **Red-capable**: it drives the actual bug code path and asserts the **user's exact symptom**, so it can go red on this bug and green once fixed. Not "runs without erroring"; it must be able to _catch this specific bug_.
-- [ ] **Deterministic**: same verdict every run (flaky bugs: a pinned, high reproduction rate, per above).
-- [ ] **Fast**: seconds, not minutes.
-- [ ] **Agent-runnable**: you can run it unattended; a human in the loop only via `scripts/hitl-loop.template.sh`.
-
-If you catch yourself reading code to build a theory before this command exists, **stop: jumping straight to a hypothesis is the exact failure this skill prevents.** No red-capable command, no Phase 2.
-
-## Phase 2: Reproduce + minimise
-
-Run the loop. Watch it go red as the bug appears.
-
-Confirm:
-
-- [ ] The loop produces the failure mode the **user** described, not a different failure that happens to be nearby. Wrong bug = wrong fix.
-- [ ] The failure is reproducible across multiple runs (or, for non-deterministic bugs, reproducible at a high enough rate to debug against).
-- [ ] You have captured the exact symptom (error message, wrong output, slow timing) so later phases can verify the fix actually addresses it.
-
-### Minimise
-
-Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what's load-bearing for the failure.
-
-Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the clean regression test in Phase 5.
-
-Done when **every remaining element is load-bearing**: removing any one of them makes the loop go green.
-
-Do not proceed until you have reproduced **and** minimised.
-
-## Phase 3: Hypothesise
-
-Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothesis generation anchors on the first plausible idea.
-
-Each hypothesis must be **falsifiable**: state the prediction it makes.
-
-> Format: "If <X> is the cause, then <changing Y> will make the bug disappear / <changing Z> will make it worse."
-
-If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
-
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
-
-## Phase 4: Instrument
-
-Each probe must map to a specific prediction from Phase 3. **Change one variable at a time.**
-
-Tool preference:
-
-1. **Debugger / REPL inspection** if the env supports it. One breakpoint beats ten logs.
-2. **Targeted logs** at the boundaries that distinguish hypotheses.
-3. Never "log everything and grep".
-
-**Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
-
-**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
-
-## Phase 5: Fix + regression test
-
-Write the regression test **before the fix**, but only if there is a **correct seam** for it.
-
-A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
-
-**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
-
-If a correct seam exists:
-
-1. Turn the minimised repro into a failing test at that seam.
-2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
-
-## Phase 6: Cleanup
-
-Required before declaring done:
-
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
-- [ ] Regression test passes (or absence of seam is documented)
-- [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
-- [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
-- [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+Remove only your temporary probes and harnesses, verify tagged logs are gone and retain needed redacted evidence. Report observed cause or uncertainty, distinguishing evidence, commands and results, rejected alternatives, cleanup and remaining limits. For authorized repairs include the change and verification status. Carry a confirmed cause into any requested commit or PR description.

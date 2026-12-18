@@ -1,3 +1,14 @@
+## Working tree, 2026-12-19: review and execution by risk
+
+Base `3dd14e1`. The candidate covers seven skill entry points, implementation references, discovery metadata, nine companion and routing pages, fork notes and a patch changeset. The pre-existing research note is excluded. Changes to shared workflow instructions warranted two independent reviewers with fresh contexts using the working-tree `code-review/SKILL.md` and its Spec behavior procedure.
+
+- **Spec.** Before inspecting the diff, `/root/phase2_spec` applied the instructions to fictional cases. A typo, local calculation and one-line restore change selected zero, one and two fresh reviewers respectively. Missing batch capacity blocked acceptance. A general explanation, trace-backed diagnosis and intermittent UI regression took distinct paths. A quick file fact stayed local and an assigned read-only researcher returned citations directly. Shared registry writes serialized, a dependent waited for acceptance and missing fixtures blocked a ticket. A skipped logic run failed COVERAGE even with separate passing E2E evidence.
+- **Delivery recheck.** Review found that the first draft commit could lag behind later local tickets and repairs. The revised procedure commits repairs and checks the PR target, verified head and required checks. In a repeat simulation the stale draft stayed pending. A shared reviewer model or effort now also requires at least one fresh reviewer. Spec reported no outstanding defect or required gap.
+- **Standards.** `/root/phase2_standards` checked the scoped diff and new changeset against project rules and the smell baseline. Follow-up resolved skill invocation wording, unconditional parallelism in related documentation, first-use dictionary links and duplicated reviewer choices. No remaining standards finding.
+- **Package.** `git diff --check`, patch metadata, all 40 invocation metadata pairs, changed README descriptions, nine skill pages and their local targets passed. `npm run check-plugin-version` confirmed 1.4.15. Claude Code 2.1.39 validated the plugin and marketplace manifests without errors or warnings. Codex CLI 0.179.0 discovered the local `kalstein-skills@kalstein` at 1.4.15.
+
+These are instruction simulations, source review and local package checks. They do not establish live tracker, PR, concurrent worktree or application behavior, host auto-selection rates or measured cost savings.
+
 ## Working tree, 2026-12-19: workflow safeguards
 
 Base `1088f04`. Scope covers the six phase-one corrections, their routing and companion docs, the wizard test and LF attributes, and a patch changeset. The pre-existing research note is outside this candidate.

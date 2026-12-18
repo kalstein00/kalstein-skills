@@ -2,7 +2,7 @@
 
 `research` follows each claim back to its [primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source) and produces cited Markdown.
 
-A standalone run normally leaves one file in the repository. A worker assigned read-only research returns the same material directly to the caller.
+A standalone run normally leaves one file in the repository. Read-only and chat-only requests receive the report inline.
 
 ## When to reach for it
 
@@ -22,7 +22,7 @@ The line between `research` and `grill-with-docs` is the **shelf life of what co
 
 ## Delegated legwork
 
-A standalone run can use one background agent. If delegation is unavailable, the current agent does the reading.
+The agent reads directly for focused questions. A standalone request can use one background agent when you request delegation or when substantial independent reading benefits from parallel work or a separate context. If delegation is unavailable, the current agent does the reading and flags any unmet request.
 
 An assigned worker handles its own question. The caller coordinates any Git or tracker updates.
 
@@ -62,7 +62,7 @@ Wayfinder assigns eligible research tickets once. Each worker returns cited find
 
 ## It's working if
 
-- The assigned researcher does the reading without starting another researcher.
+- Quick questions get direct lookups. An assigned researcher completes the work without starting another researcher.
 - A read-only assignment returns cited Markdown without a file write.
 - When a file was requested, you get one file and its path.
 - Every claim in it carries a link, and following two at random lands you on an official doc, a spec, or the source file itself, not on someone's write-up of it.

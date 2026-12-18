@@ -1,8 +1,16 @@
 ## What it does
 
-`code-review` reviews the complete committed and working-tree candidate along two independent axes. **Standards** checks documented repository rules and the code-smell baseline. **Spec** checks source requirements and established contracts affected by the change. A contract does not leave review scope because the ticket did not repeat it.
+`code-review` reviews the complete committed and working-tree candidate along two separate axes. **Standards** checks documented repository rules and the code-smell baseline. **Spec** checks source requirements and established contracts affected by the change. A contract does not leave review scope because the ticket did not repeat it.
 
-Each [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) looks for counterexamples to the change's assumptions, then tries to disprove its own findings. The report keeps defects, unresolved evidence, and advisory suggestions separate under each axis.
+Each pass looks for counterexamples to the change's assumptions, then tries to disprove its own findings. The report keeps defects, unresolved evidence, and advisory suggestions separate under each axis.
+
+| Highest risk in the candidate | Fresh [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) |
+| --- | --- |
+| Literal copy or simple documentation with no behavioral or contract effect | None. The current session performs both passes and discloses self-review. |
+| Bounded low-risk work, such as a local calculation with known callers | One independent reviewer performs both passes separately. |
+| Complex, uncertain or high-impact work, including state, async behavior, security, shared contracts or instructions that change [agent](https://www.aihero.dev/ai-coding-dictionary/agent) behavior | Two independent reviewers work in parallel, one per axis. |
+
+Requesting an independent review or specifying a reviewer [model](https://www.aihero.dev/ai-coding-dictionary/model) or [reasoning effort](https://www.aihero.dev/ai-coding-dictionary/effort) rules out self-review. Per-axis launch settings and [ordered ticket batches](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement-tickets.md) keep two reviewers. Missing required capabilities leave the review incomplete.
 
 ## When to reach for it
 
@@ -35,7 +43,7 @@ A source-backed ordering guarantee can exclude a counterexample. When external-l
 
 **Does an adversarial review have to find something wrong?**
 
-No. Both reviewers look for the strongest evidence against each potential finding. For example, Standards may flag a business rule duplicated across two functions because maintainers must update both together. If the repository requires independent adapters for two separately owned formats, identical formatting today is no reason to merge them. A design concern stays advisory unless a documented rule is violated.
+No. Both passes look for the strongest evidence against each potential finding. For example, Standards may flag a business rule duplicated across two functions because maintainers must update both together. If the repository requires independent adapters for two separately owned formats, identical formatting today is no reason to merge them. A design concern stays advisory unless a documented rule is violated.
 
 **Can review rules live in CODING_STANDARDS.md or CONTRIBUTING.md?**
 
@@ -53,7 +61,7 @@ No product names, grid APIs, or historical row numbers are required by the proce
 
 **Does it review uncommitted work?**
 
-Yes. Both reviewers receive the same base, path scope, complete tracked diff, and new-file list. If the candidate changes, refresh affected review evidence rather than attaching an old verdict to new code.
+Yes. Both passes use the same base, path scope, complete tracked diff, and new-file list. If the candidate changes, refresh affected review evidence rather than attaching an old verdict to new code.
 
 **What happens without a spec?**
 
@@ -69,7 +77,7 @@ Read the coverage and limits alongside the findings. The reviewer may exclude a 
 
 **What if another tool also uses the name `code-review`?**
 
-Use the installed plugin's qualified skill name when the host supports it. Command resolution and recursion limits belong to the host. This skill keeps its existing identity and independent review axes.
+Use the installed plugin's qualified skill name when the host supports it. Command resolution and recursion limits belong to the host. This skill keeps its existing identity and separate review axes.
 
 ## It's working if
 
@@ -80,7 +88,7 @@ Use the installed plugin's qualified skill name when the host supports it. Comma
 - The ledger distinguishes request freshness, result identity, consumer application, and observable completion where those stages exist.
 - Known guards can exclude counterexamples, while unsupported assumptions remain specific evidence gaps.
 - A literal documentation edit completes without an unrelated state-machine audit.
-- Candidate identity, reviewed axes, instruction revision or artifact, and report references are retained in the existing task record.
+- The record identifies the candidate, risk rationale, reviewer count, axes, instruction revision or artifact and reports.
 
 ## Where it fits
 

@@ -25,6 +25,8 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+Finding _facts_ is your job. Look up local files, quick facts and dependent questions directly. Delegate a substantial independent investigation only when parallel progress or context isolation helps and the host permits it. Start any sub-agent with a fresh context window and a bounded read-only question. An assigned worker does the lookup directly. Without delegation, look it up yourself.
+
+Ask the rest of the frontier while research runs. Hold only the questions that depend on missing facts. If a fact remains inaccessible, identify the gap. Leave _decisions_ to the user and wait for their answers.
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
