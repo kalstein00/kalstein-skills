@@ -1,3 +1,52 @@
+## Paired skill benchmark, 2026-12-19
+
+Compared the [audit baseline](https://github.com/kalstein00/kalstein-skills/commit/1088f049403b8765f118ea73816b2b45f328f711) (A) with [phases 1 through 3](https://github.com/kalstein00/kalstein-skills/commit/c655a20fa0d6902e84891954a819729f4f213c1b) (B). See [reproduction instructions and cases](../tests/skill-benchmark/README.md) and [saved responses, usage and local observations](../tests/skill-benchmark/results.json).
+
+**Decision.** Keep the wizard fix and the selective delegation and review policies. The largest observable benefit was preventing a saved value from being overwritten. These samples support keeping the shorter instructions. They do not establish a general accuracy or speed improvement.
+
+### Outcomes
+
+| Check | A | B |
+| --- | --- | --- |
+| Real Bash wizard checks | 4/12 | 12/12 |
+| Korean routing prompts, per repetition | 20/20 | 20/20 |
+| Decisions matching the intended fork policies, per repetition | 12/20 | 20/20 |
+| Seeded Spec defects identified, per repetition | 3/3 | 3/3 |
+| Incorrect defect reports on control cases, per repetition | 0/4 | 0/4 |
+| Unnecessary questions in six written action plans, per repetition | 0 | 0 |
+| Planned delegations for a single config key and one source lookup, per repetition | 2 | 0 |
+
+- **Saved values.** Both visible and hidden prompts were tested with synthetic files. For unreadable quoted values, blank input followed by EOF or a replacement caused A to save an empty value on both LF and CRLF. B kept the original bytes on EOF and accepted the replacement on retry. Both preserved readable defaults and handled missing keys.
+- **Policy changes.** Both repetitions differed at questions 1, 2, 5, 7, 8, 9, 11 and 13. B chose local review for punctuation and one independent reviewer for bounded logic, separated prototype delivery from commit, withheld readiness for unresolved scope, avoided nested research and a trivial lookup worker, serialized conflicting tickets and selected Korean for `wait-what`. Both retained two reviewers for restore and batch cases. These choices directly test the new design, so the eight differences cannot be interpreted as eight independent product defects in A.
+- **Defects and controls.** The Spec pass found the 1000 g boundary, a queued click applied to a replacement row and the omitted recovery anchor. It cleared the correct preview, out-of-order load guard, explicit open anchor and whitespace check. The Node fixture independently demonstrated each observed outcome. Review tested the assigned Spec pass with named contracts, without running a complete review team.
+- **Autonomy and recovery.** In both repetitions each version asked one necessary design question and reused CSV and UTC. Both stopped after confirmation and diagnosed the fee boundary without claiming local reproduction or starting repair. Both reused the matching failure comment after timeout, reopened and verified the affected ticket, preserved interrupted edits during repair and reused the saved reviewer settings on resume. These are written plans. The blocked Electron and mismatched library cases also tested decisions only.
+
+### Measured work
+
+Totals across two runs per version in each suite. Input includes cached tokens. Time is the elapsed duration of the CLI processes, including startup, excluding fixture preparation.
+
+| Suite | A input + output | B input + output | A seconds | B seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Routing | 28,778 | 28,014 | 11.20 | 10.28 |
+| Decisions | 51,027 | 47,938 | 10.61 | 10.69 |
+| Spec | 33,876 | 34,156 | 18.78 | 19.33 |
+| Actions | 37,248 | 34,556 | 35.52 | 31.63 |
+| Total | 150,929 | 144,664 | 76.11 | 71.93 |
+
+A used 148,770 input and 2,159 output tokens. B used 142,746 input and 1,918 output tokens. Each had 70,656 cached input tokens. Total tokens fell 4.15% and total elapsed time fell 5.49% in this sample. Spec used 0.83% more tokens. Most of the elapsed difference came from the action plans. No dollar cost was inferred.
+
+### Limits and exclusions
+
+Codex CLI 0.179.0 ran four suites in ABBA order on Windows using the same default model selection, with no model or reasoning effort override. The JSON events did not identify a pinned backend revision. Each suite used a single prompt containing the applicable instructions and all its cases. Two repetitions per version are too few for a general timing claim. The supplied references, shared host overhead and warm caches affect these numbers. The prompt prohibited tools, the CLI disabled subagents and no completed tool calls were recorded in the scored runs. The delegation counts describe plans only.
+
+Two routing setup probes were excluded. In a separate file-access attempt, both read-only CLI reviewers reported that reading the fixture was denied and marked every contract unresolved. Those attempts were excluded from the matched totals. The complete Spec series was rerun with identical source inline for A and B. The totals cover the 16 scored sessions only. There was no live UI, external tracker, destructive write, end-to-end agent orchestration or live checkpoint interruption test.
+
+### Reproduction and checks
+
+On Python 3.12.10, Node.js 24.16.0 and Git Bash 5.2.26, `python tests/skill-benchmark/run.py` reproduced the local outcomes, eight reconstructed input hashes and the recorded scores without model calls. Four deliberately malformed responses were rejected. The original `tests/wizard-env.sh` passed for both visible and hidden input. Plugin version sync passed. Claude Code 2.1.39 validated both manifests with no warnings or errors and Codex CLI 0.179.0 discovered local `kalstein-skills@kalstein` version 1.4.15.
+
+Two fresh reviewers used the working-tree `code-review` instructions for the executable harness and evidence against `c655a20`. Standards and Spec independently cross-checked the numerical results. Follow-up clarified the scope of model and tool controls and strengthened rejection of malformed trial responses. The separate research note is outside this comparison.
+
 ## Working tree, 2026-12-19: skill context and language
 
 Base `69b83ef`. The scoped candidate includes the promoted skill and reference edits, discovery indexes, companion pages, fork notes and the patch changeset. The existing research note is excluded. Two independent reviewers used fresh contexts and the working-tree `code-review` instructions for the shared workflow changes.

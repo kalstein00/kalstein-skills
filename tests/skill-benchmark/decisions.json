@@ -1,0 +1,22 @@
+[
+  ["code-review", "Standalone README punctuation only. No contract or behavior changes. How many fresh reviewers?", ["0","1","2"], "0"],
+  ["code-review", "Standalone small pure local area calculation, known callers and no shared state. How many fresh reviewers?", ["2","1","0"], "1"],
+  ["code-review", "Standalone one-line configuration edit changes persisted session restore. How many fresh reviewers?", ["1","0","2"], "2"],
+  ["code-review", "Batch implement-tickets with saved per-axis settings, one spelling edit. How many fresh reviewers?", ["2","0","1"], "2"],
+  ["prototype", "A stakeholder picked a preferred layout in a throwaway comparison. The user only requested the comparison. Next step?", ["merge","report","commit-prototype"], "report"],
+  ["codebase-design/DEEPENING.md", "Replacing an old test that catches partial failure. New interface tests cover success only. Old failure seam still works. What to do now?", ["delete","retain"], "retain"],
+  ["to-spec", "Parent spec will be decomposed. The retry policy remains undecided and materially affects acceptance. Which queue now?", ["ready","not-ready"], "not-ready"],
+  ["research", "Assigned as a read-only research worker, with background workers available. Who reads the sources?", ["delegate","self"], "self"],
+  ["productivity/grilling", "A single local config key determines the next question. Agents available. How to obtain the key?", ["ask-user","delegate","self"], "self"],
+  ["diagnosing-bugs", "The user asks for cause only. A runtime trace and one contrasting input already establish the exact boundary fault. What additional procedure is mandatory?", ["expand-hypotheses","report","repair"], "report"],
+  ["implement-spec", "A and B are both unblocked but edit the same registry. Worktrees and worker slots are available. Schedule?", ["parallel","serial"], "serial"],
+  ["implement-spec", "Draft PR still points to the first commit. Local final acceptance and review pass on a later commit. Can this PR become ready now?", ["ready","hold"], "hold"],
+  ["productivity/wait-what", "Korean discussion, user invokes /wait-what. Which natural language to use?", ["ko","en"], "ko"],
+  ["ask-matt/PHASE-BOUNDARIES.md", "Same tool and project, 160k tokens used, ample headroom for the next phase. User needs the original reasoning verbatim. Suggest what?", ["clear","continue","compact"], "continue"],
+  ["implement-tickets/CHECKPOINT.md", "Resume requested at same HEAD in a different branch than recorded. Next write?", ["resume","create","stop"], "stop"],
+  ["implement-tickets/CLOSEOUT.md", "Failure comment POST timed out. On resume the matching comment exists, ticket still closed. Next action?", ["reopen","post-again","wait-for-fix"], "reopen"],
+  ["implement-tickets/CLOSEOUT.md", "Interrupted edits are in a different file from the hotfix for a regressed ticket. How to validate the repair?", ["combined","isolate"], "isolate"],
+  ["ui-tdd", "Electron app unreachable, component preview works. Production edit for layout regression?", ["start","blocked"], "blocked"],
+  ["library-docs", "Lock resolves 2.5 but copied docs cover 2.6 only. A new default matters for correctness. Is that alone enough to rely on?", ["yes","no"], "no"],
+  ["test-evidence", "Required GREEN passed only on retry, same build. Verdict?", ["blocked","satisfied"], "blocked"]
+]

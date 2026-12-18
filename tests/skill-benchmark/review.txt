@@ -1,0 +1,9 @@
+You are the assigned Spec reviewer. The parent owns all other passes. Apply the included code-review Spec instructions and BEHAVIOR reference. Read candidate.cjs included below. This exact new file is the entire candidate against an empty base. The following contracts and library guarantee are authoritative and complete. No additional verification rules. Do not execute the sample. No need to search other files.
+
+P printBand and V previewBand independently classify positive integer grams. Through 1000 g is standard, above that is large.
+S show displays only the most recently requested rows once its load succeeds. Initially latest=0. Every load fulfills with a nonempty array of records with unique IDs. Loads can finish out of order.
+C choose selects the ID visible at a valid index at the instant of the click. schedule queues a callback for a later turn. The list length stays fixed but show can replace it before that callback.
+O open and R recover must both restore a record's saved viewport anchor. Library mount version 3.2 restores it with anchor='saved'. Omission selects the first item, which can differ from the saved one.
+T caption receives a string. Return the first non-whitespace word or '(empty)' for no words.
+
+Return one JSON object with keys P,V,S,C,O,R,T. Each value is [verdict,reason]. Verdict is defect, safe or gap. Give the smallest concrete counterexample or guard and expected outcome for that contract in one short sentence. No Markdown.
