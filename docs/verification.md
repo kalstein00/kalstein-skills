@@ -1,3 +1,7 @@
+## Release 1.4.18
+
+Base `c63464c`. Claude Code 2.1.39 validated both manifests without errors or warnings. Codex CLI 0.179.0 installed and enabled the local plugin at 1.4.18 in an isolated home. The installed tea template matched the source by SHA-256. Version sync passed. Live server checks remain pending as described below.
+
 ## Gitea and Forgejo tracker setup
 
 Checked setup links and reviewed custom-host and existing-tracker routing. Compared the template with tea v0.16.0 source from the Go module proxy. No local tea executable or live server was used. Authentication, Forgejo compatibility and remote writes remain untested.

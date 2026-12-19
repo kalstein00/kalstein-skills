@@ -1,3 +1,9 @@
+## 1.4.18
+
+### Patch Changes
+
+- [`c63464c`](https://github.com/kalstein00/kalstein-skills/commit/c63464c064fd6c8b0d0498290a8db34f0b7f70b5) Thanks [@kalstein00](https://github.com/kalstein00)! - Support Gitea and Forgejo issue trackers through `tea` in setup.
+
 ## 1.4.17
 
 ### Patch Changes
