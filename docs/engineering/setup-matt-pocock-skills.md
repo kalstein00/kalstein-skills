@@ -33,7 +33,7 @@ It starts each section with the recommended answer, and skips any question its e
 
 | Decision | What it proposes | When it asks |
 | --- | --- | --- |
-| **Issue tracker** | the one matching your `git remote` | always, because this is the one real choice |
+| **Issue tracker** | the one matching your `git remote` | when the tracker or target is unresolved |
 | **Triage labels** | Map two categories (`bug`, `enhancement`) and five states (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) | Only when `triage` is installed. Keep existing names and resolve missing mappings. |
 | **Domain docs** | Keep the existing glossary or context map and ADR locations | For new layouts, default to a single glossary and offer multiple contexts when the repo suggests them. |
 
@@ -43,18 +43,23 @@ The tracker options:
 | --- | --- | --- |
 | **GitHub** | the repo's GitHub Issues | the `gh` CLI |
 | **GitLab** | the repo's GitLab Issues | the `glab` CLI |
+| **Gitea or Forgejo** | issues on your instance | the `tea` CLI |
 | **Local markdown** | files under `.scratch/<feature>/` in this repo | nothing, not even a remote |
 | **Other** | wherever you say | one paragraph from you describing the workflow |
 
-The first three ship as templates in the skill and work out of the box. Local markdown is a full option, not a fallback. The skill supports a solo project with no remote. One caveat: don't use local markdown if you use GitHub. They are alternatives, so pick one.
+The first four ship as templates. Local Markdown works without a remote.
 
-"Other" is a full option too. It is how Jira, Linear, Azure DevOps and Beads all work. You describe the workflow, the skill records your prose in `docs/agents/issue-tracker.md`, and the downstream skills follow the prose. Users have already built this: a Jira-over-[MCP](https://www.aihero.dev/ai-coding-dictionary/mcp) variant, a Gitea CLI shaped like `gh`, a hand-built local dashboard.
+"Other" is a full option too. It is how Jira, Linear, Azure DevOps and Beads all work. You describe the workflow, the skill records your prose in `docs/agents/issue-tracker.md`, and the downstream skills follow the prose. Users have already built this: a Jira-over-[MCP](https://www.aihero.dev/ai-coding-dictionary/mcp) variant, a hand-built local dashboard.
 
 ## Common questions
 
 **Do I have to use GitHub?**
 
-No. GitHub, GitLab and local markdown under `.scratch/` all ship as ready-made templates, and anything else works through the "other" path. This is the most-repeated question, in roughly these words: *"hard locked to github"*, *"can I use GitLab / Jira"*, *"what about Azure DevOps"*. The answer is always the same: setup chooses the tracker, not the skill.
+No. Choose GitLab, Gitea, Forgejo or local Markdown, or describe another tracker.
+
+**How do I use a company Forgejo or Gitea server?**
+
+Configure a login locally with `tea login add` and tell setup which remote hosts your issues. On a custom domain, specify the provider if setup cannot identify it. Setup checks the repository and issue list with that login before writing. The shared file records the instance URL and repository. Each teammate selects their own login for that instance.
 
 **Do I need to re-run it after updating the skills?**
 
@@ -68,7 +73,7 @@ This is a known gap, and still open. The file-selection rule is "edit `CLAUDE.md
 
 Setup shows missing mapped labels in the draft. Your tracker determines how it applies the mapping.
 
-- On GitHub or GitLab it creates authorized missing labels, verifies them and reports any still missing.
+- On GitHub, GitLab, Gitea or Forgejo it creates authorized missing labels, verifies them and reports any still missing.
 - Local Markdown stores the category and state in issue files. [Wayfinder](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/wayfinder.md) uses a separate set of decision types outside this mapping.
 
 **Can I configure the other skills' behaviour here ([grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) cadence, question format, tone)?**
