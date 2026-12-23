@@ -1,3 +1,7 @@
+## Release 1.4.19
+
+Base `4ccd908`. Changesets consumed the UI runtime patch. Both lockfile versions, the package, plugin manifest, README and changelog agree on 1.4.19. Claude Code 2.0.76 validated both manifests without errors or warnings. Codex CLI 0.179.0 installed and enabled the local release candidate from a copy of the tracked files in an isolated home. All seven UI TDD files matched by SHA-256 after line-ending normalization. The release reuses the routing trials below because the skill and test files are unchanged.
+
 ## Runtime-specific UI verification
 
 Base `bbe0bc1`. Compared the browser guide with the previous setup requirements and the existing Electron project's wrapper, attachment and acceptance instructions. The required pin, matching CLI guides, real Electron preflight, explicit session and endpoint, focused E2E, final live operation and inspected screenshot delivery remain in force.

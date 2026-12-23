@@ -1,3 +1,9 @@
+## 1.4.19
+
+### Patch Changes
+
+- [`4ccd908`](https://github.com/kalstein00/kalstein-skills/commit/4ccd908e77fe77dbd7f7640dc35a1a310d367f2d) Thanks [@kalstein00](https://github.com/kalstein00)! - Select live UI verification by runtime. Keep Agent Browser and Electron CDP checks for web and Electron work, and support native desktop and interactive terminal journeys with inspected evidence.
+
 ## 1.4.18
 
 ### Patch Changes
