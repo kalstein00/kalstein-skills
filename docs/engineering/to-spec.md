@@ -30,7 +30,7 @@ So the spec does not validate or decide anything. It records what you decided, i
 
 ## Seams before prose
 
-The spec reuses agreed public checks and explains what each one can catch. Proposed boundaries stay open until confirmed. For UI behavior, the testing decisions include real user actions and the evidence needed from the final app.
+The spec reuses agreed public checks and explains what each one can catch. Proposed boundaries stay open until confirmed. For UI behavior, the testing decisions identify each runtime and required build, real user actions and the captures to inspect on the final app.
 
 Other skills use those agreed seams later. [tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md) works only at seams you agreed in advance. [code-review](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/code-review.md) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 

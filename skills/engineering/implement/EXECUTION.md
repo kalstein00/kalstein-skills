@@ -16,12 +16,14 @@ Classify the actual effect before the file type. Behavior changes take precedenc
 
 | Accepted change | Route |
 | --- | --- |
-| New or changed UI interaction, rendering/layout behavior, accessibility behavior, IPC, persistence, or restore | Call the Skill tool with "ui-tdd"; use feature or regression mode |
+| New or changed UI interaction, visible responsiveness, rendering/layout behavior, accessibility behavior, IPC, persistence, or restore | Call the Skill tool with "ui-tdd"; use feature or regression mode |
 | New or changed non-UI behavior | Call the Skill tool with "tdd"; observe RED then GREEN at the agreed public seam |
 | Coverage for existing behavior | For a logic seam call the Skill tool with "behavior-test", then call it separately with "test-evidence" on the output. For E2E call the Skill tool with "e2e-coverage", which already calls "test-evidence". Use COVERAGE mode. |
 | Literal copy, mechanical rename, configuration, documentation, or metadata | Direct change and proportionate checks |
 
-Mixed UI/logic work keeps `ui-tdd` as the outer route. A fixed label replacement needs no invented RED; check its live appearance when wrapping or truncation may change. Computed text, conditional visibility, action meaning, validation, or accessibility behavior crosses the UI route boundary. Missing required live capability blocks UI production edits. Package tests and screenshots from another target do not replace it.
+Mixed UI/logic work keeps `ui-tdd` as the outer route. Select the [runtime](../ui-tdd/RUNTIME.md) by the affected surface. A pure algorithm change inside a UI project follows `tdd` when acceptance has no UI effect.
+
+Check a fixed label replacement directly, including its live appearance when wrapping or truncation may change. Computed text, conditional visibility, action meaning, validation, or accessibility behavior crosses the UI route boundary. Missing required live capability blocks UI production edits. Keep independent checks moving. Package tests and captures from another target do not replace required live evidence.
 
 Use one owner per observation. For coverage alone, keep production behavior unchanged. A `behavior-test` success provides a run to classify. Require a deterministic pass with no skip or retry and a valid COVERAGE verdict and reuse it across stages. An unexpected failure remains unresolved. Do not silently switch to repair. For new or changed behavior, the selected TDD route owns its RED/GREEN loop. Reuse qualifying observations from diagnosis or earlier steps.
 
@@ -58,4 +60,4 @@ Follow the invoking workflow's delivery and tracker rules. Standalone [implement
 
 ## UI delivery evidence
 
-Carry [the UI completion response](../ui-tdd/EVIDENCE.md#completion-response) through worker, ticket, batch, PR and chat reports. Reuse the same retained and inspected evidence while current. Redact sensitive information. Publishing images or tracker comments needs established authority.
+Carry [the UI completion response](../ui-tdd/EVIDENCE.md#completion-response) through worker, ticket, batch, PR and chat reports. Reuse the same retained and inspected evidence while current. Redact sensitive information. Publishing captures or tracker comments needs established authority.

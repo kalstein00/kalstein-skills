@@ -8,7 +8,7 @@ The agent selects this inside UI work or when asked for existing-behavior E2E co
 
 ## Prerequisites
 
-The target project's runnable app, data, approved Agent Browser route, and applicable test/session instructions. Required live capability must be available before production UI edits.
+The project supplies the target build, fixtures and test harness for its [runtime](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/ui-tdd/RUNTIME.md). The harness must exercise the interaction you want to prove. A native test that reports a scroll range cannot establish that dragging the thumb moves the list.
 
 ## Common questions
 

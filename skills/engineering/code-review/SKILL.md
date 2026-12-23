@@ -77,7 +77,7 @@ Apply this **adversarial review brief** to each pass, including local review. Su
 >
 > Then try to disprove each proposed finding. Check the strongest defense in the applicable rules, surrounding code and evidence. Drop refuted claims. For surviving findings, briefly explain the concrete impact and why any relevant defense falls short. Keep unresolved evidence and advisory concerns separate from confirmed violations or defects. There is no findings quota.
 
-For UI claims, give the Spec reviewer the accepted journey, automated results, final app/candidate identity, inspected screenshot paths, and observations under `ui-tdd`'s [evidence protocol](../ui-tdd/EVIDENCE.md). The reviewer checks coverage and freshness; routine review does not rerun unchanged browser work. Flag missing required evidence as a blocking gap. A code smell alone cannot expand the requested outcome into unrelated work.
+For UI claims, give the Spec reviewer the accepted journey, automated results, final app/candidate identity, inspected capture paths, and observations under `ui-tdd`'s [evidence protocol](../ui-tdd/EVIDENCE.md). Check coverage and freshness against the required runtime and build. Reuse valid live observations. Flag missing required evidence as a blocking gap. A code smell alone cannot expand the requested outcome into unrelated work.
 
 **Standards pass**
 

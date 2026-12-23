@@ -32,7 +32,7 @@ When choosing what follows a feature discussion or plan, read and apply the same
 | User's next need | Route |
 | --- | --- |
 | Find the cause of a failure | `/diagnose` is diagnosis only. `/diagnosing-bugs` supplies the evidence loop. Repair requires a request. |
-| Change behavior | `/ui-tdd` for UI or mixed behavior, including live operation and inspected images. `/tdd` for non-UI behavior at agreed seams. Check literal copy or behavior-preserving metadata directly. |
+| Change behavior | `/ui-tdd` for UI or mixed behavior across web, Electron, native desktop and terminal apps. Require live operation and inspected captures. `/tdd` for non-UI behavior at agreed seams. Check literal copy or behavior-preserving metadata directly. |
 | Write or judge a focused test | `/behavior-test` writes and runs one test. `/test-evidence` classifies results. `/e2e-coverage` covers target-app journeys and includes classification. Use COVERAGE for existing behavior. |
 | Update user-facing instructions | `/sync-user-manual` reconciles the canonical guide with UI evidence. |
 | Review a candidate | `/code-review` challenges assumptions and refutes unsupported findings separately for Standards and Spec. Fresh reviewer count follows risk and caller policy. |

@@ -34,7 +34,7 @@
 - **[sync-user-manual](./sync-user-manual/SKILL.md)**: Update the canonical user guide for changed UI behavior, acceptance or E2E mappings, or on explicit request.
 - **[tdd](./tdd/SKILL.md)**: Build or repair non-UI behavior test-first at agreed public seams. Use for RED/GREEN and red-green-refactor requests and behavior-driven integration tests.
 - **[test-evidence](./test-evidence/SKILL.md)**: Classify a focused test run as RED, GREEN or COVERAGE using assertion, exit, skip and retry evidence.
-- **[ui-tdd](./ui-tdd/SKILL.md)**: Implement or repair UI and mixed behavior test-first with live app verification and inspected screenshots. Includes layout, accessibility, IPC, persistence and restore.
+- **[ui-tdd](./ui-tdd/SKILL.md)**: Test-drive UI and mixed changes in web, Electron, native desktop and terminal apps. Verify layout, interaction, accessibility, IPC, persistence or restore with inspected live captures.
 - **[wizard](./wizard/SKILL.md)**: Generate an interactive Bash wizard for human-only provisioning, credential setup, migration or cutover steps.
 - **[write-a-skill](./write-a-skill/SKILL.md)**: Create or revise a reusable agent skill, including triggers, invocation policy, bundled resources and validation.
 - **[zoom-out](./zoom-out/SKILL.md)**: Explain ownership, callers and dependencies in an unfamiliar code area. Use for read-only orientation.

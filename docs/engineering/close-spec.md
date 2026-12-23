@@ -1,6 +1,6 @@
 ## What it does
 
-Verify actual acceptance evidence and close only the authorized tracker target. A commit or closed child issue alone does not establish completion.
+Verify actual acceptance evidence and close only the authorized tracker target. A commit or closed child issue alone does not establish completion. UI acceptance carries the actual journey, required tests and inspected captures through closure.
 
 ## When to reach for it
 

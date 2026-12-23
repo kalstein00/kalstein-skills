@@ -1,6 +1,6 @@
 ## What it does
 
-Every ticket preserves its source decisions, excluded work, observable acceptance criteria, and verification boundaries for a fresh implementer. UI tickets also include an executable verification scenario and key capture states. The implementer operates the actual app, inspects the selected images, and carries them into the completion response. Local files and remote issues share the same handoff. The tracker determines how identifiers, dependencies and status are represented.
+Every ticket preserves its source decisions, excluded work, observable acceptance criteria, and verification boundaries for a fresh implementer. UI tickets also include the required build and runtime tools, an executable scenario and key capture states. The implementer operates the actual app, inspects the captures and links them in the completion response. Local files and remote issues share the same handoff. The tracker determines how identifiers, dependencies and status are represented.
 
 `to-tickets` takes a plan, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
 

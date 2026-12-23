@@ -1,3 +1,11 @@
+## Runtime-specific UI verification
+
+Base `bbe0bc1`. Compared the browser guide with the previous setup requirements and the existing Electron project's wrapper, attachment and acceptance instructions. The required pin, matching CLI guides, real Electron preflight, explicit session and endpoint, focused E2E, final live operation and inspected screenshot delivery remain in force.
+
+Ran the [ten routing cases](../tests/skill-benchmark/ui-runtimes.md) before and after final wording edits with the benchmark trial helper using Codex CLI 0.179.0 in read-only mode. Each trial received the references and cases together without the answer key. Both selected the expected routes for all ten cases and issued no tool calls. These samples test instruction interpretation. They do not exercise automatic skill selection, live applications or OS input and capture.
+
+Claude Code 2.0.76 validated both manifests with no errors or warnings. Codex CLI 0.179.0 discovered, installed and enabled the local working tree at the unchanged package version 1.4.18 in an isolated home. All seven UI TDD files matched the source by SHA-256, including the three runtime guides. The temporary home prevented PATH alias creation without affecting plugin installation. Checked 40 promoted skills, 18 explicit-only policies, README entries, changed documentation links against local targets, version sync and Git whitespace.
+
 ## Release 1.4.18
 
 Base `c63464c`. Claude Code 2.1.39 validated both manifests without errors or warnings. Codex CLI 0.179.0 installed and enabled the local plugin at 1.4.18 in an isolated home. The installed tea template matched the source by SHA-256. Version sync passed. Live server checks remain pending as described below.

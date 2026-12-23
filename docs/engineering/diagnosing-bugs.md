@@ -23,7 +23,7 @@ No. [Issue #578](https://github.com/mattpocock/skills/issues/578) describes the 
 
 **Does a diagnosis authorize a fix?**
 
-No. [Diagnose](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/diagnose.md) preserves the diagnosis-only boundary. When you request a repair, the agent uses the agreed test boundary and reports any missing proof that blocks it. A UI regression requires live reproduction, focused E2E RED/GREEN, a final live journey and inspected screenshots.
+No. [Diagnose](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/diagnose.md) preserves the diagnosis-only boundary. When you request a repair, the agent uses the agreed test boundary and reports any missing proof that blocks it. A UI regression requires live reproduction, focused E2E RED/GREEN, a final live journey and inspected captures.
 
 **I already ran triage. Will the agent repeat that work?**
 

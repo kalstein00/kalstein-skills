@@ -47,9 +47,9 @@ claude plugin install kalstein-skills@kalstein
 
 - Ticket/spec acceptance includes prerequisites, the actual user action sequence, expected visible results, relevant alternate states, and key capture states.
 - `implement` selects `ui-tdd` for UI/mixed behavior. Regression work reproduces the symptom live and proves E2E RED/GREEN; feature coverage follows the accepted interaction boundary.
-- Agent Browser operates the **actual changed app**, including the real Electron target when applicable. Internal state injection is diagnostic support, not a replacement for user operation.
-- The agent saves the key captures, **opens and inspects the images**, fixes in-scope defects, and verifies the final candidate.
-- Completion reports include performed actions, observed results, automated checks, inspected screenshots displayed inline when supported, documentation, and unverified gaps. Workers propagate those artifacts through batch/spec orchestration.
+- Operate the **actual changed app** through its [runtime](skills/engineering/ui-tdd/RUNTIME.md). Use Agent Browser for web and Electron, native input for desktop windows and interactive sessions for terminal apps. Internal state injection is diagnostic only.
+- The agent **opens and inspects screenshots**, fixes in-scope defects and verifies the final candidate. A terminal task fully observable in screen cells may use an inspected rendered grid when project rules allow it.
+- Completion reports include performed actions, observed results, automated checks, inspected captures with screenshots displayed inline when supported, documentation, and unverified gaps. Workers propagate those artifacts through batch/spec orchestration.
 - Missing required live evidence leaves the task incomplete. Screenshots supplement tests; they do not alone prove persistence, IPC, or interaction correctness.
 
 The canonical rules live in [ui-tdd](skills/engineering/ui-tdd/SKILL.md), its [evidence protocol](skills/engineering/ui-tdd/EVIDENCE.md), and [the execution contract](skills/engineering/implement/EXECUTION.md).
@@ -62,7 +62,7 @@ Explicitly invoking `implement-tickets` with an ordered ticket list authorizes c
 
 Use `setup-matt-pocock-skills` when a project needs tracker, label, domain, or UI runtime routing. The command name is retained for upstream compatibility. Existing setup and `CONTEXT.md`/`GLOSSARY.md` conventions are respected.
 
-Agent Browser is a separate CLI/runtime. UI work uses the project-pinned wrapper when provided, otherwise an existing CLI. If neither exists, the agent installs the official CLI on first UI use with Node.js and npm, and prepares its browser binary if needed. The app URL/CDP target, build, fixtures, E2E/session conventions, product decisions, and user-guide/QA owners remain project-specific. Global skill installation does not launch an app or install all project tools.
+Agent Browser is a separate CLI/runtime. Web and Electron work uses the project-pinned wrapper when provided, otherwise an existing CLI. If neither exists, the agent installs the official CLI on first browser use with Node.js and npm, and prepares its browser binary if needed. The app URL/CDP target, build, fixtures, E2E/session conventions, product decisions, and user-guide/QA owners remain project-specific. Global skill installation does not launch an app or install all project tools.
 
 The optional architecture scanner requires Node 24+, Git, npm, and its own pinned preparation. `library-docs` requires a project-provided copied corpus and CLI. Impeccable remains a separately installed design tool. See [source integration and local-skill migration](docs/customization.md) before deleting old adapters.
 
@@ -110,7 +110,7 @@ Explicit-only skills run when requested. Other skills can be selected automatica
 - **[sync-user-manual](skills/engineering/sync-user-manual/SKILL.md)**: Update the canonical user guide for changed UI behavior, acceptance or E2E mappings, or on explicit request.
 - **[tdd](skills/engineering/tdd/SKILL.md)**: Build or repair non-UI behavior test-first at agreed public seams. Use for RED/GREEN and red-green-refactor requests and behavior-driven integration tests.
 - **[test-evidence](skills/engineering/test-evidence/SKILL.md)**: Classify a focused test run as RED, GREEN or COVERAGE using assertion, exit, skip and retry evidence.
-- **[ui-tdd](skills/engineering/ui-tdd/SKILL.md)**: Implement or repair UI and mixed behavior test-first with live app verification and inspected screenshots. Includes layout, accessibility, IPC, persistence and restore.
+- **[ui-tdd](skills/engineering/ui-tdd/SKILL.md)**: Test-drive UI and mixed changes in web, Electron, native desktop and terminal apps. Verify layout, interaction, accessibility, IPC, persistence or restore with inspected live captures.
 - **[wizard](skills/engineering/wizard/SKILL.md)**: Generate an interactive Bash wizard for human-only provisioning, credential setup, migration or cutover steps.
 - **[write-a-skill](skills/engineering/write-a-skill/SKILL.md)**: Create or revise a reusable agent skill, including triggers, invocation policy, bundled resources and validation.
 - **[writing-for-agents](skills/productivity/writing-for-agents/SKILL.md)**: Guide wording and context structure for agent-facing instructions, including AGENTS.md, CLAUDE.md and skill prose.

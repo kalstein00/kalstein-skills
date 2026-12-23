@@ -69,7 +69,7 @@ The report says that no explicit spec was available. Spec can still identify a r
 
 **Does it run the application or the full test suite?**
 
-It reuses candidate-bound evidence and checks what conditions it actually exercised. Missing required evidence goes to the check owner with a specific requested observation. A reviewer remains read-only and does not start a broad rerun or implementation cycle.
+It reuses candidate-bound evidence and checks what conditions it actually exercised. For UI claims, that includes whether the observations and inspected captures came from the required runtime and build. Missing required evidence goes to the check owner with a specific requested observation. A reviewer remains read-only and does not start a broad rerun or implementation cycle.
 
 **Can I treat no findings as proof of correctness?**
 

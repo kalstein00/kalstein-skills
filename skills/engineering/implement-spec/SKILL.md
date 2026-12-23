@@ -24,7 +24,7 @@ In either mode, apply [the execution contract](../implement/EXECUTION.md) throug
 
 1. Verify the branch, base, returned commit and scope against the latest integration tip. Direct commits need no merge. For worker branches the parent handles ordinary fast-forwards and clean merges. Check for semantic collisions even on a clean merge.
 2. Resolve conflicts only from established decisions. For complex reconciliation, optionally assign one fresh specialist an isolated worktree and an explicit scope. Preserve both versions and surface unresolved choices. Keep the parent in charge of landing the result.
-3. Apply [candidate evidence](../implement/EXECUTION.md#candidate-evidence) to all affected tickets on the combined result. Refresh invalidated checks before releasing dependents. A skipped fixture check or stale screenshot cannot prove acceptance. If a prerequisite regresses, pause affected work and revalidate it after repair.
+3. Apply [candidate evidence](../implement/EXECUTION.md#candidate-evidence) to all affected tickets on the combined result. Refresh invalidated checks before releasing dependents. A skipped fixture check or stale UI capture cannot prove acceptance. If a prerequisite regresses, pause affected work and revalidate it after repair.
 4. When the tracker closes via PR or the user requests one, open a single draft PR after the first integrated commit (direct or merged) under the established publication authority. Call the Skill tool with "pr" for the body. Link the spec and tickets for closure on merge. Reuse a matching draft on continuation.
 
 ## Finish the spec

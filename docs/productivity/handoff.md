@@ -1,6 +1,6 @@
 ## What it does
 
-Continuation retains goal, scope, decisions, exact applicable verification, source owners, blockers, and next action. UI image pointers carry the associated journey, observations, and retention limits.
+Continuation retains goal, scope, decisions, exact applicable verification, source owners, blockers, and next action. UI capture references carry the associated journey, observations, and retention limits.
 
 `handoff` compacts the conversation you are in into a **handoff document**: one markdown file, written to your OS's temporary directory rather than into the workspace, that a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent) can read to pick the work up.
 

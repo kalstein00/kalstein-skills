@@ -1,7 +1,15 @@
-# Agent Browser runtime setup
+# Select the live UI runtime
 
-1. Use the project's wrapper and pinned CLI. Follow project preparation instructions. If a configured route fails, keep its pin and report the failed boundary. Never replace that route with a global CLI.
-2. Only when the project defines no route, use the installed CLI or, if absent, install the official CLI with `npm install -g agent-browser@latest` under the project's installation policy. If npm blocks package scripts, consult npm help and allow the required package script only when authorized, then repeat installation.
-3. Verify `agent-browser --version` through the resolved route. Load its version-matched `skills get core --full` instructions, plus `electron` for Electron targets. If the CLI reports a missing browser binary, run `agent-browser install` through that route and retry.
-4. Use a unique named session. Attach to the real non-blank target, including the configured CDP target for Electron. Verify runtime identity and loaded source or build. Refresh the attachment after restart, disconnect or target change.
-5. Report missing Node/npm, failed installation, unavailable browser dependencies or an unverified target as `blocked` before production edits.
+Identify the surface the user operates from project instructions, launch configuration and acceptance criteria. Resolve the required build, fixtures, test harness, input, observation, capture and session rules for each affected surface. A repository can contain several runtimes.
+
+| Surface | Read before operating it |
+| --- | --- |
+| Web or Electron renderer | [Agent Browser](runtimes/browser.md), including Electron CDP |
+| Native desktop app or OS dialog | [Native desktop](runtimes/native.md) |
+| Interactive terminal application | [Terminal](runtimes/terminal.md) |
+
+For a journey crossing surfaces, verify the handoff and return on the same candidate. Opening a native dialog from Electron adds native verification and keeps the Electron route. An embedded terminal also retains the host checks when its integration or rendering is in scope. For other runtimes use the project's actual target, equivalent input and inspected screenshots under the [evidence protocol](EVIDENCE.md).
+
+Follow project-required tools, pins and stronger checks. Combine authorized tools when one lacks a capability. Never bypass a failed required route, substitute a different target or install browser tooling just because a native or terminal driver is absent.
+
+Before UI production edits, demonstrate the required live input and inspectable capture on the current app with a safe action. Reuse healthy setup evidence only after checking the same session, target, build and tool versions. Repeat affected setup on first use, missing evidence, changed route, version or target, restart or lost attachment. After implementation, verify the final candidate is loaded before repeating the journey. Respect ownership when closing sessions.

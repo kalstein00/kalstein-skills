@@ -48,7 +48,7 @@ Reviewing the whole spec midway can make pending tickets look like defects. The 
 
 **Does it preserve the implementation route inside each worker?**
 
-Yes. Serial and concurrent tickets use the same [execution contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement/EXECUTION.md). UI work retains the actual app journey, observed results and inspected images.
+Yes. Serial and concurrent tickets use the same [execution contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement/EXECUTION.md). UI work retains the actual app journey, observed results and inspected captures.
 
 **Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
 

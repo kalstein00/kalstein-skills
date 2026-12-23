@@ -1,6 +1,6 @@
 ## What it does
 
-The command name remains compatible, but setup belongs to kalstein-skills. Existing project setup and domain owners are reused, and UI runtime facts are resolved from project evidence.
+For UI projects, setup records how to launch and verify each [runtime](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/ui-tdd/RUNTIME.md). It reuses existing guidance on browser wrappers, native build restrictions or interactive terminal sessions and records how to capture the result.
 
 `setup-matt-pocock-skills` answers three questions about one repo: where issues live, what the triage labels are called, and where the domain docs sit. It records the answers as markdown files under `docs/agents/`.
 
@@ -23,6 +23,7 @@ It writes into the repo you run it in:
 | `issue-tracker.md` | `docs/agents/` |
 | `domain.md` | `docs/agents/` |
 | `triage-labels.md` | `docs/agents/`, only when the `triage` skill is installed |
+| UI verification guidance, where applicable | Existing project instructions or `docs/agents/ui-verification.md` |
 | An `## Agent skills` block | whichever of `CLAUDE.md` or `AGENTS.md` already exists |
 
 You commit all of it as markdown. There is no user-level or global mode. The config lives in the repo, so every repo gets its own copy.

@@ -26,7 +26,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- UI projects: existing app launch/build commands, Agent Browser wrapper/version route, URL or Electron attachment discovery, fixtures, E2E/catalog/session authority, and user-guide/QA owners. Record only resolved project-specific facts in the existing guidance or `docs/agents/ui-verification.md`; the bundled UI evidence protocol owns common completion rules. Never copy a developer's ports or absolute paths into another project.
+- UI projects only. Identify each [runtime](../ui-tdd/RUNTIME.md), launch/build requirements, input and capture methods, fixtures, E2E/catalog/session rules and guide/QA owners. Check Agent Browser wrapper pins for web/Electron and URL/CDP discovery, native driver build limits and window capture, or terminal input and screen capture as applicable. Record only verified project facts. Keep developer-specific ports and absolute paths out of shared guidance.
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
 
@@ -67,6 +67,7 @@ For a new layout with monorepo signals, offer **multi-context** (a root `GLOSSAR
 Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
+- For UI projects, any proposed updates to existing runtime guidance or `docs/agents/ui-verification.md`
 - The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
 
 Let them edit before writing.
@@ -102,6 +103,8 @@ The block:
 ```
 
 Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
+
+For UI projects, keep a pointer to the approved runtime guidance in the block. Reuse the existing owner. Leave common acceptance rules in the bundled [UI evidence protocol](../ui-tdd/EVIDENCE.md).
 
 When Section B ran on a hosted tracker, show missing mapped labels in the setup draft. Create only authorized missing labels (`gh label create` / `glab label create` / [tea label operations](./issue-tracker-tea.md#labels)) and verify them. Report any unprovisioned labels. Local Markdown uses fields in issue files.
 

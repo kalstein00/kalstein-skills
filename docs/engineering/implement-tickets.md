@@ -42,7 +42,7 @@ For example, asking for high effort on resume keeps the saved model. Even a docu
 
 **What must pass before a ticket closes?**
 
-Each ticket needs its own acceptance checks, review, documentation as applicable, and a verified scoped commit. UI tickets need their required live journeys and inspected screenshots. Broad regression checks can run on the final combined candidate. If later evidence invalidates an earlier ticket's acceptance, the [close-out contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement-tickets/CLOSEOUT.md) requires reopening the affected ticket closed by this batch and confirming its open state before repair or waiting for input. The session keeps unfinished edits out of the repair commit, verifies the repair and closes the ticket again before resuming work against the repaired baseline.
+Each ticket needs its own acceptance checks, review, documentation as applicable, and a verified scoped commit. UI tickets need their required live journeys and inspected captures. Broad regression checks can run on the final combined candidate. If later evidence invalidates an earlier ticket's acceptance, the [close-out contract](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/implement-tickets/CLOSEOUT.md) requires reopening the affected ticket closed by this batch and confirming its open state before repair or waiting for input. The session keeps unfinished edits out of the repair commit, verifies the repair and closes the ticket again before resuming work against the repaired baseline.
 
 **What changes in the tracker?**
 

@@ -1,8 +1,8 @@
 ## What it does
 
-The fork selects one UI, non-UI, coverage, or direct route by actual effect, including behavior changes made through configuration or wiring. UI completion requires actual app operation, inspected screenshots, and observed results in the final response; review includes new and uncommitted task files.
+The fork selects one UI, non-UI, coverage, or direct route by actual effect, including behavior changes made through configuration or wiring. UI completion requires actual app operation, inspected captures, and observed results in the final response; review includes new and uncommitted task files.
 
-For a visible UI change, the completion report names the state shown in the actual final app, displays the screenshot inline where supported, and provides a link you can reopen after test cleanup. It reuses the image from live verification when that image still represents the delivered result.
+For a visible UI change, the report names the state shown in the final app and links the inspected capture so you can reopen it after test cleanup. It displays screenshots inline where supported. The [UI evidence protocol](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/ui-tdd/EVIDENCE.md) defines when terminal screen grids are sufficient.
 
 For a standalone GitHub ticket, the run also posts and confirms a completion comment with acceptance results, verification, commit/delivery state, documentation, evidence references, and limits. UI evidence includes the actual journey and inspected captures. Local-only artifacts are identified as such; posting the comment does not authorize uploading them. The issue stays open with its labels unchanged until you separately request closure.
 
@@ -97,7 +97,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
-- The trace shows the selected route and its actual evidence: UI journey and inspected images, non-UI RED/GREEN, or direct package/document checks.
+- The trace shows the selected route and its actual evidence: UI journey and inspected captures, non-UI RED/GREEN, or direct package/document checks.
 - Behavior-sensitive calls have source-backed version, default/precondition, and completion evidence before dependent edits; unresolved contracts remain visible rather than assumed safe.
 - Affected typechecks and focused tests run during the work, and required acceptance checks cover the final candidate.
 - The run reaches a commit on your current branch without you prompting it to carry on.

@@ -1,16 +1,30 @@
 ## What it does
 
-Deliver one visible outcome through live observation, test-first implementation, and final real-app evidence. Completion includes screenshots opened for pixel inspection and the actual user journey.
+Use `ui-tdd` to change one visible outcome. You get a test that detects the missing behavior and evidence from operating the final app. The runtime determines how the agent interacts with the app and captures the result.
 
-Selected screenshots are kept with the task artifacts so you can reopen them after the app or test session closes. If a later change affects the captured result, the report uses an inspected replacement from the final app.
+You can reopen the selected captures after the test session ends. If later edits affect the visible result, the agent inspects a fresh capture from the final app.
 
 ## When to reach for it
 
-Type this skill or let the agent select it for UI behavior, rendering/layout, accessibility, IPC, persistence, or restore changes. Literal copy-only changes use proportionate direct verification.
+Type `/ui-tdd` or let the agent select it for UI or mixed changes, including interaction, layout, accessibility, responsiveness, IPC, persistence and restore.
+
+- For a pure algorithm change inside a UI project, use [tdd](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/tdd.md).
+- For existing behavior that only needs a new end-to-end test, use [e2e-coverage](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/e2e-coverage.md).
+- Check literal copy directly, including any risk of truncation.
 
 ## Prerequisites
 
-The project supplies the app, test data and session conventions. A healthy session can be reused after checking the actual target, current build and matching CLI instructions. [Runtime setup](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/ui-tdd/RUNTIME.md) covers first use, missing evidence, changed routes, versions or targets, restarts and broken connections. An unavailable live target blocks production UI edits.
+The project supplies the build, test data and session conventions. The agent verifies that it can operate the actual app and inspect captures before editing UI behavior. A missing required capability blocks those edits.
+
+## How the app is checked
+
+The [runtime guide](https://github.com/kalstein00/kalstein-skills/blob/main/skills/engineering/ui-tdd/RUNTIME.md) applies to each surface in the journey. An Electron file picker can involve both a renderer and a native dialog.
+
+| Surface | What you should see |
+| --- | --- |
+| Web or Electron | Agent Browser on the verified app, Electron CDP preflight when applicable, and inspected screenshots |
+| Native desktop | Input through the app driver or OS on the required build, with inspected window screenshots |
+| Interactive terminal | Input in a real terminal session and inspection of the rendered screen. A saved cell grid suffices only if it preserves every required detail and the project allows it. Visual issues such as clipped glyphs need screenshots. |
 
 ## Common questions
 
@@ -21,13 +35,17 @@ Give the previous and current actions visibly different results.
 - **Reuse the E2E RED** if the current test already failed because the screen showed the previous result.
 - **Probe after GREEN** if a wait or fixture change leaves that distinction in doubt. The agent can temporarily serve the previous result and check for the predicted failure at the visible-result assertion. It then loads the restored app and confirms the same E2E passes before collecting final live evidence.
 
+**Can I use this on a desktop app without CDP?**
+
+Yes. A driver that accepts input but lacks screenshots can work alongside OS window capture. If the project requires a release build, a debug-only driver cannot establish release behavior. The agent can use OS input on the release build and retain the matching screenshot.
+
 **Does the plugin install Agent Browser?**
 
-The plugin does not install it at plugin installation time. On the first UI task, the agent uses the project route or an existing CLI; if neither exists, it attempts to install the official CLI. A failed project route retains its pin. Missing prerequisites or failed installation leave UI work blocked.
+Plugin installation leaves Agent Browser setup to the first web or Electron task. At first use the agent follows the project wrapper and pin. Without a configured route it uses an installed CLI or prepares one under project policy. A broken required wrapper blocks the task even if a global CLI works.
 
 **Is saving a screenshot enough?**
 
-No. The agent operates the actual changed app, opens the selected image, checks the result in context, and includes observations and images in the completion report.
+No. The agent operates the actual changed app, opens the screenshot, checks its pixels in context and includes the observations and image in the report. A drag also needs evidence that dragging changed the intended content.
 
 ## It's working if
 
@@ -36,4 +54,4 @@ No. The agent operates the actual changed app, opens the selected image, checks 
 
 ## Where it fits
 
-This is a reusable capability or focused standalone workflow. It works with [implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) for the neighboring responsibility. [ask-matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) maps the full workflow.
+[Implement](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/implement.md) uses this workflow for UI changes. You can also use it on its own. [Ask Matt](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/ask-matt.md) maps the full workflow.

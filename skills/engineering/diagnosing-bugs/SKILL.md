@@ -32,7 +32,7 @@ If reproduction fails, distinguish a failure observed in a supplied trace from a
 
 Apply [the execution contract](../implement/EXECUTION.md) once. For UI or mixed work call the Skill tool with "ui-tdd" in regression mode. For non-UI behavior call it with "tdd". Reuse a qualifying failing test at the accepted public seam. Otherwise establish RED for this symptom before production edits. If no faithful seam or required reproduction is available, identify the gap and leave the repair blocked. If a temporary mutation is needed to check detection, verify the edit against the original and follow the selected route’s focused mutation procedure.
 
-Prove deterministic GREEN and recheck the original scenario. UI regressions retain `ui-tdd` live reproduction, focused target E2E RED/GREEN, final live journey and inspected screenshots. Carry valid observations forward.
+Prove deterministic GREEN and recheck the original scenario. UI regressions retain `ui-tdd` live reproduction, focused target E2E RED/GREEN, final live journey and [inspected captures](../ui-tdd/EVIDENCE.md). Carry valid observations forward.
 
 ## Finish every exit
 
