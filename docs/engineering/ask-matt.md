@@ -8,6 +8,7 @@ Type `/ask-matt` when you know the outcome but need help choosing the next step.
 
 | Situation | Likely recommendation |
 | --- | --- |
+| You need a cited fact or comparison. | [research](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/research.md) checks primary evidence and reserves deep investigation for explicit requests. |
 | You want a design interview and a plan | [grill-with-docs](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/grill-with-docs.md) records settled project terminology. [grill-me](https://github.com/kalstein00/kalstein-skills/blob/main/docs/productivity/grill-me.md) keeps the interview stateless. |
 | You need to preserve decisions for future [sessions](https://www.aihero.dev/ai-coding-dictionary/session) | [to-spec](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-spec.md) captures decisions and open questions. |
 | You need to assign or sequence independently verifiable outcomes | [to-tickets](https://github.com/kalstein00/kalstein-skills/blob/main/docs/engineering/to-tickets.md) can create [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) from the conversation or an existing [spec](https://www.aihero.dev/ai-coding-dictionary/spec). |

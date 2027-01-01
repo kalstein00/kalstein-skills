@@ -1,3 +1,11 @@
+## Bounded research
+
+Base `3a4d445`. Codex CLI 0.179.0 discovered the standalone user skill as `research` via `skills/list`. The entry point matched the working tree byte for byte. A directory junction into the checkout inherited the plugin namespace, so the standalone test used a separate copy. The installed marketplace version remains separate.
+
+The read-only benchmark helper supplied the discovered instructions and [eight cases](../tests/skill-benchmark/research.md) without their checks. The responses selected the expected scope and stopping point in all eight cases with no tool calls. The earlier draft also recognized the shared benchmark in case 2 explicitly. The final response left that count implicit. These are instruction trials. Two separate attempts to load the file from inside a nested read-only CLI session failed at the approval or Windows sandbox step. Live retrieval and end-to-end chat invocation remain unverified.
+
+Claude Code 2.1.39 validated both manifests without warnings or errors. An isolated Codex home installed and enabled the working tree at the unchanged 1.4.19 manifest version. Both research files and the router matched byte for byte. The temporary home prevented PATH alias creation. Skill metadata, discovery indexes, local documentation targets, version sync, whitespace and historical benchmark replay passed. A standalone ChatGPT plugin ZIP passed the Agent Plugins 1.0.0 manifest schema, archive integrity and file comparisons. No ChatGPT workspace upload was performed.
+
 ## Release 1.4.19
 
 Base `4ccd908`. Changesets consumed the UI runtime patch. Both lockfile versions, the package, plugin manifest, README and changelog agree on 1.4.19. Claude Code 2.0.76 validated both manifests without errors or warnings. Codex CLI 0.179.0 installed and enabled the local release candidate from a copy of the tracked files in an isolated home. All seven UI TDD files matched by SHA-256 after line-ending normalization. The release reuses the routing trials below because the skill and test files are unchanged.

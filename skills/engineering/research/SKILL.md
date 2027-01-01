@@ -1,14 +1,31 @@
 ---
 name: research
-description: Investigate a question or delegated reading assignment using primary sources and return cited Markdown.
+description: Verify facts, compare options or investigate delegated questions using primary sources and return concise, cited Markdown.
 ---
 
-If you already received the research assignment as a worker, perform it directly and return the cited findings to your caller. Never delegate the assignment again.
+Use built-in search, accessible files and supplied material. Skip sources that require a separate paid API, new credentials or installation. Reuse current evidence and read only relevant passages. Keep planning internal.
 
-For standalone research, look up a focused question directly. Delegate once only when requested or when substantial independent reading benefits from parallel work or a separate context. If permitted and available, start one background agent with a fresh context window and pass the question, source constraints and output instructions. Give one owner the reading and report. If delegation is unavailable, do the reading directly and disclose any unmet delegation request.
+Work directly by default. An assigned worker never delegates. For standalone work, delegate once only if requested or substantial independent reading benefits from a separate context. When permitted and available, give one background agent with a fresh context window the question, scope, source limits and output instructions. Otherwise proceed directly and disclose any unmet delegation request.
 
-Research procedure:
+## Choose the smallest scope
 
-1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Produce one Markdown report citing each claim's source. Return it inline for read-only or chat-only requests. Otherwise save it at the caller's destination or in the repository's usual notes location and report the path.
-3. Leave Git and tracker operations to the caller.
+- **Quick** for a focused fact. Check the relevant primary source at the requested version or date. Stop when settled. If unclear, make at most one narrow clarification lookup.
+- **Standard** for comparisons, contested claims or decisions. Compare on common criteria and check the strongest plausible counterexample. Allow one targeted follow-up pass total.
+- **Deep** only on explicit request. Split the question into decisive subquestions, test competing explanations and allow two follow-up passes total.
+
+Start with the most direct evidence for the requested criteria. Each follow-up targets one gap that could change the answer. Stop early when settled or a pass adds no material evidence. Leave blocked or experiment-only questions open and finish independent ones. Respect tighter user limits. Never pad source counts.
+
+## Check only relevant evidence
+
+Trace each factual claim to a primary source that supports its exact scope. Count reports sharing one observation or dataset once. Use summaries for discovery.
+
+- For **technical claims**, check the applicable specification, official docs or first-party API and its prerequisites.
+- For **code**, trace the relevant revision, execution path and tests. Separate implemented behavior from measured performance.
+- For **studies**, compare populations, controls, outcomes, effect sizes and limitations before generalizing.
+- For **community experiences**, use dated firsthand accounts. Votes and reposts cannot establish prevalence or technical correctness.
+
+## Return one concise Markdown answer
+
+Lead with the finding in the user's language. Cite each fact inline with a link or precise file/section locator. Distinguish inference from observation. State material conditions, conflicts, inaccessible evidence or the smallest measurement needed to resolve uncertainty.
+
+For chat-only or read-only work, return inline. Otherwise save one file at the requested path or the repository's usual notes location and report the path. If unavailable, return inline and flag any unmet file request. Leave Git and tracker operations to the caller.

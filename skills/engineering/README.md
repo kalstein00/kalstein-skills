@@ -30,7 +30,7 @@
 - **[library-docs](./library-docs/SKILL.md)**: Verify versioned API or lifecycle contracts against a project’s copied library documentation and resolved dependency.
 - **[pr](./pr/SKILL.md)**: Write or revise a pull request body with evidence and merge risk. Excludes publication and PR review.
 - **[prototype](./prototype/SKILL.md)**: Compare throwaway UI, logic or state model variants to settle a design question before production implementation.
-- **[research](./research/SKILL.md)**: Investigate a question or delegated reading assignment using primary sources and return cited Markdown.
+- **[research](./research/SKILL.md)**: Verify facts, compare options or investigate delegated questions using primary sources and return concise, cited Markdown.
 - **[sync-user-manual](./sync-user-manual/SKILL.md)**: Update the canonical user guide for changed UI behavior, acceptance or E2E mappings, or on explicit request.
 - **[tdd](./tdd/SKILL.md)**: Build or repair non-UI behavior test-first at agreed public seams. Use for RED/GREEN and red-green-refactor requests and behavior-driven integration tests.
 - **[test-evidence](./test-evidence/SKILL.md)**: Classify a focused test run as RED, GREEN or COVERAGE using assertion, exit, skip and retry evidence.

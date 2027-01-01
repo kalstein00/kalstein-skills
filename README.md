@@ -106,7 +106,7 @@ Explicit-only skills run when requested. Other skills can be selected automatica
 - **[library-docs](skills/engineering/library-docs/SKILL.md)**: Verify versioned API or lifecycle contracts against a project’s copied library documentation and resolved dependency.
 - **[pr](skills/engineering/pr/SKILL.md)**: Write or revise a pull request body with evidence and merge risk. Excludes publication and PR review.
 - **[prototype](skills/engineering/prototype/SKILL.md)**: Compare throwaway UI, logic or state model variants to settle a design question before production implementation.
-- **[research](skills/engineering/research/SKILL.md)**: Investigate a question or delegated reading assignment using primary sources and return cited Markdown.
+- **[research](skills/engineering/research/SKILL.md)**: Verify facts, compare options or investigate delegated questions using primary sources and return concise, cited Markdown.
 - **[sync-user-manual](skills/engineering/sync-user-manual/SKILL.md)**: Update the canonical user guide for changed UI behavior, acceptance or E2E mappings, or on explicit request.
 - **[tdd](skills/engineering/tdd/SKILL.md)**: Build or repair non-UI behavior test-first at agreed public seams. Use for RED/GREEN and red-green-refactor requests and behavior-driven integration tests.
 - **[test-evidence](skills/engineering/test-evidence/SKILL.md)**: Classify a focused test run as RED, GREEN or COVERAGE using assertion, exit, skip and retry evidence.

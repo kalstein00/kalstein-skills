@@ -1,5 +1,9 @@
 # Customization and source integration
 
+## Research scope
+
+[Research](../skills/engineering/research/SKILL.md) uses the same instructions in ChatGPT and Codex. A focused lookup can stop at one source. Comparisons check counterexamples and shared origins. Only an explicit request enables Deep. Built-in search and supplied evidence suffice without a separate paid API.
+
 ## Skill context and language, 2026-12-19
 
 [Ask Matt](../skills/engineering/ask-matt/SKILL.md) maps the promoted set by task. Session advice uses available capacity, next-phase work and evidence of lost context. Model-invoked descriptions distinguish adjacent roles. PR visuals and UI runtime setup have conditional references. Tickets share one handoff, test verdicts reference the original run and UI completion follows the evidence protocol.

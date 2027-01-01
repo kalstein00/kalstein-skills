@@ -44,7 +44,7 @@ When choosing what follows a feature discussion or plan, read and apply the same
 | --- | --- |
 | Understand a code area | `/zoom-out` maps callers and responsibilities read-only. `/architecture-evidence` measures repository structure and ranks evidence. |
 | Change design | `/improve-codebase-architecture` surveys candidates for deepening. `/codebase-design` shapes a module, interface or seam. `/domain-modeling` resolves vocabulary and architectural decisions. |
-| Establish facts | `/library-docs` checks versioned contracts against copied documentation. `/research` produces cited findings from primary sources. `/to-questionnaire` drafts a Markdown questionnaire for the user to share. |
+| Establish facts | `/library-docs` checks versioned contracts against copied documentation. `/research` verifies facts or compares primary evidence, going deep only on request. `/to-questionnaire` drafts a Markdown questionnaire for the user to share. |
 | Clarify or learn | `/wait-what` explains the last message in the user's language. `/teach` builds a continuing learning workspace. |
 | Author instructions | `/writing-for-agents` guides agent-facing documents. `/write-a-skill` creates or revises a skill and tests discovery and behavior. |
 | Guide steps only a human can perform | `/wizard` generates an interactive Bash walkthrough. |
