@@ -1,3 +1,7 @@
+## Release 1.4.20
+
+Base `2509e19`. Changesets consumed the research patch. Both lockfile versions, the package, plugin manifest, README and changelog agree on 1.4.20. Claude Code 2.1.39 validated both manifests with zero errors and warnings. Codex CLI 0.179.0 installed and enabled `kalstein-skills@kalstein` 1.4.20 from the local candidate in an isolated home. Both research files and the router matched the source byte for byte. The temporary home prevented PATH alias creation without affecting installation. The unchanged skill and cases retain the instruction trial results and limitations below.
+
 ## Bounded research
 
 Base `3a4d445`. Codex CLI 0.179.0 discovered the standalone user skill as `research` via `skills/list`. The entry point matched the working tree byte for byte. A directory junction into the checkout inherited the plugin namespace, so the standalone test used a separate copy. The installed marketplace version remains separate.

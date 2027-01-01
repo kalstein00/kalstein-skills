@@ -1,3 +1,9 @@
+## 1.4.20
+
+### Patch Changes
+
+- [`2509e19`](https://github.com/kalstein00/kalstein-skills/commit/2509e195fc84f70bf3b8ebb61f71fd53241a90a6) Thanks [@kalstein00](https://github.com/kalstein00)! - Keep research lookups short, check comparisons against independent evidence and counterexamples, and reserve deep investigation for explicit requests. Support chat-only research without a separate paid API.
+
 ## 1.4.19
 
 ### Patch Changes
